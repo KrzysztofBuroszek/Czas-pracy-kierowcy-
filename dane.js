@@ -7,8 +7,8 @@ function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className
 function load(){
   try{
     const d=JSON.parse(localStorage.getItem(KEY))||{};
-    const L=d.lists||{};return{entries:(d.entries||[]).map(e=>e.id?e:{id:uid(),start:e.start,end:e.end}),open:d.open||null,comp:d.comp||{},wk:d.wk||{},lists:{veh:L.veh||[],trl:L.trl||[],plc:L.plc||[]},cur:d.cur||null};
-  }catch(e){return{entries:[],open:null,comp:{},wk:{},lists:{veh:[],trl:[],plc:[]},cur:null}}
+    const L=d.lists||{};return{entries:(d.entries||[]).map(e=>e.id?e:{id:uid(),start:e.start,end:e.end}),open:d.open||null,comp:d.comp||{},wk:d.wk||{},lists:{veh:L.veh||[],trl:L.trl||[],plc:L.plc||[],chk:Array.isArray(L.chk)?L.chk:['Szyby zamknięte','Dach zamknięty']},cur:d.cur||null,checks:Array.isArray(d.checks)?d.checks:[]};
+  }catch(e){return{entries:[],open:null,comp:{},wk:{},lists:{veh:[],trl:[],plc:[],chk:['Szyby zamknięte','Dach zamknięty']},cur:null,checks:[]}}
 }
 let data=load();
 function save(){localStorage.setItem(KEY,JSON.stringify(data))}
@@ -31,8 +31,8 @@ function addDays(ms,n){const x=new Date(ms);x.setDate(x.getDate()+n);return x.ge
 function gkey(g){return new Date(g.s).toISOString()}
 function rankW(g){return (g.h>=45?1000:0)+g.h}
 
-const LN={veh:'Pojazd',trl:'Naczepa',plc:'Miejsce'};
-function cleanName(key,v){v=String(v||'').replace(/\s+/g,' ').trim().slice(0,60);return key==='plc'?v:v.toUpperCase()}
+const LN={veh:'Pojazd',trl:'Naczepa',plc:'Miejsce',chk:'Pozycja'};
+function cleanName(key,v){v=String(v||'').replace(/\s+/g,' ').trim().slice(0,60);return (key==='veh'||key==='trl')?v.toUpperCase():v}
 function addToList(key,v){
   v=cleanName(key,v);if(!v)return '';
   const L=data.lists[key];
@@ -40,7 +40,7 @@ function addToList(key,v){
   if(ex)return ex;
   L.push(v);save();return v;
 }
-function sortedList(key){return data.lists[key].slice().sort((a,b)=>a.localeCompare(b,'pl',{numeric:true}))}
+function sortedList(key){if(key==='chk')return data.lists.chk.slice();return data.lists[key].slice().sort((a,b)=>a.localeCompare(b,'pl',{numeric:true}))}
 function lastEntry(){
   let b=null;
   data.entries.forEach(e=>{if(!b||new Date(e.end)>new Date(b.end))b=e});
