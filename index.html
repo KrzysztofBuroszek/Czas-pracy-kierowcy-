@@ -7,7 +7,7 @@
 <meta name='apple-mobile-web-app-title' content='Czas Pracy'>
 <meta name='color-scheme' content='light dark'>
 <title>Czas Pracy C+E</title>
-<link rel='stylesheet' href='style.css?v=1'>
+<link rel='stylesheet' href='style.css?v=2'>
 </head>
 <body>
 <h1>Czas Pracy C+E</h1>
@@ -17,6 +17,8 @@
   <div class='status'><div class='big' id='stText'></div><div class='sub' id='stSub'></div></div>
   <button class='main' id='btnStart'>Rozpocznij pracę</button>
   <button class='main' id='btnStop'>Zakończ pracę</button>
+  <button class='add alt' id='btnChk'>Zabezpieczenie auta</button>
+  <div class='note2' id='chkLast'></div>
   <div class='box' id='dayBox' style='display:none'></div>
   <div id='impBox'></div>
   <div class='box' id='infoBox'></div>
@@ -45,6 +47,17 @@
 <div id='vLists' style='display:none'>
   <div id='listsBox'></div>
   <div class='note'>Listy podpowiadają się przy rozpoczęciu i w trakcie pracy. Nowe pozycje możesz dodać też od razu przy wyborze. Zmiana nazwy poprawia ją we wszystkich wpisach. Usunięcie z listy nie usuwa wpisów z historii.</div>
+</div>
+
+<div class='sheet' id='ck'>
+  <div class='sheethead'><h2>Zabezpieczenie auta</h2><button class='gray' id='ckClose'>Zamknij</button></div>
+  <div class='box'>
+    <div class='sum' id='ckSum'></div>
+    <div id='ckItems'></div>
+    <button class='add' id='ckSave'>Zapisz kontrolę</button>
+    <div class='msg' id='ckMsg'></div>
+  </div>
+  <div class='box'><h3>Ostatnie kontrole</h3><div id='ckHist'></div></div>
 </div>
 
 <div class='sheet' id='sr'>
@@ -109,9 +122,10 @@
   </div>
 </div>
 
-<script src='dane.js?v=1'></script>
-<script src='odpoczynki.js?v=1'></script>
-<script src='historia.js?v=1'></script>
-<script src='aplikacja.js?v=1'></script>
+<script src='dane.js?v=2'></script>
+<script src='odpoczynki.js?v=2'></script>
+<script src='historia.js?v=2'></script>
+<script src='zabezpieczenie.js?v=2'></script>
+<script src='aplikacja.js?v=2'></script>
 </body>
 </html>
