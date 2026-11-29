@@ -7,8 +7,8 @@ function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className
 function load(){
   try{
     const d=JSON.parse(localStorage.getItem(KEY))||{};
-    const L=d.lists||{};return{entries:(d.entries||[]).map(e=>e.id?e:{id:uid(),start:e.start,end:e.end}),open:d.open||null,comp:d.comp||{},wk:d.wk||{},lists:{veh:L.veh||[],trl:L.trl||[],plc:L.plc||[],chk:Array.isArray(L.chk)?L.chk:['Szyby zamknięte','Dach zamknięty']},cur:d.cur||null,checks:Array.isArray(d.checks)?d.checks:[]};
-  }catch(e){return{entries:[],open:null,comp:{},wk:{},lists:{veh:[],trl:[],plc:[],chk:['Szyby zamknięte','Dach zamknięty']},cur:null,checks:[]}}
+    const L=d.lists||{};return{entries:(d.entries||[]).map(e=>e.id?e:{id:uid(),start:e.start,end:e.end}),open:d.open||null,comp:d.comp||{},wk:d.wk||{},lists:{veh:L.veh||[],trl:L.trl||[],plc:L.plc||[],chk:Array.isArray(L.chk)?L.chk:['Szyby zamknięte','Dach zamknięty']},cur:d.cur||null,checks:Array.isArray(d.checks)?d.checks:[],leaves:Array.isArray(d.leaves)?d.leaves:[]};
+  }catch(e){return{entries:[],open:null,comp:{},wk:{},lists:{veh:[],trl:[],plc:[],chk:['Szyby zamknięte','Dach zamknięty']},cur:null,checks:[],leaves:[]}}
 }
 let data=load();
 function save(){localStorage.setItem(KEY,JSON.stringify(data))}
