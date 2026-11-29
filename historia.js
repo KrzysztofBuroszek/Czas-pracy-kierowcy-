@@ -1,4 +1,4 @@
-const SR={from:'',to:'',sp:'',veh:'',trl:'',unl:''};
+const SR={from:'',to:'',sp:'',veh:'',trl:'',unl:'',kind:''};
 let srOpen=false;
 function fillFilter(sel,key,val){
   sel.textContent='';
@@ -26,6 +26,8 @@ function renderSearch(){
   fillFilter($('srVeh'),'veh',SR.veh);
   fillFilter($('srTrl'),'trl',SR.trl);
   fillFilter($('srUnl'),'plc',SR.unl);
+  $('srKind').value=SR.kind;
+  if(SR.kind==='lv'){renderSearchLeaves();return}
   const list=data.entries.filter(srMatch).sort((a,b)=>new Date(b.start)-new Date(a.start));
   const total=list.reduce((s,e)=>s+(new Date(e.end)-new Date(e.start)),0);
   $('srSum').textContent=list.length?('Znaleziono wpisów: '+list.length+', łącznie '+dur(total)):'Brak wpisów dla tych filtrów';
@@ -46,10 +48,28 @@ function renderSearch(){
   });
   box.appendChild(card);
 }
+function renderSearchLeaves(){
+  const fT=SR.from?lvT(SR.from):-Infinity,tT=SR.to?lvT(SR.to):Infinity;
+  const list=data.leaves.filter(l=>lvT(l.to)>=fT&&lvT(l.from)<=tT).sort((a,b)=>lvT(b.from)-lvT(a.from));
+  const days=list.reduce((s,l)=>s+lvDays(l,fT,tT),0);
+  $('srSum').textContent=list.length?('Urlopy: '+list.length+', '+lvTxt(days)):'Brak urlopów dla tych filtrów';
+  const box=$('srList');box.textContent='';
+  if(!list.length)return;
+  const card=el('div','week');
+  list.forEach((l,i)=>{
+    const r=el('div','hrow');
+    if(i===0)r.style.borderTop='0';
+    r.appendChild(el('div','l1',fmtLv(l)));
+    r.appendChild(el('div','l2',lvTxt(lvDays(l,fT,tT))));
+    r.onclick=()=>openLeave(l.id);
+    card.appendChild(r);
+  });
+  box.appendChild(card);
+}
 $('btnSearch').onclick=()=>{srOpen=true;$('sr').classList.add('show');renderSearch()};
 $('srClose').onclick=()=>{srOpen=false;$('sr').classList.remove('show')};
-$('srClear').onclick=()=>{SR.from=SR.to=SR.sp=SR.veh=SR.trl=SR.unl='';renderSearch()};
-[['srFrom','from'],['srTo','to'],['srSp','sp'],['srVeh','veh'],['srTrl','trl'],['srUnl','unl']].forEach(a=>{
+$('srClear').onclick=()=>{SR.from=SR.to=SR.sp=SR.veh=SR.trl=SR.unl=SR.kind='';renderSearch()};
+[['srFrom','from'],['srTo','to'],['srSp','sp'],['srVeh','veh'],['srTrl','trl'],['srUnl','unl'],['srKind','kind']].forEach(a=>{
   const h=()=>{SR[a[1]]=$(a[0]).value;renderSearch()};
   $(a[0]).addEventListener('change',h);
 });
