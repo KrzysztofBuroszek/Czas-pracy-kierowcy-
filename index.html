@@ -7,11 +7,11 @@
 <meta name='apple-mobile-web-app-title' content='Czas Pracy'>
 <meta name='color-scheme' content='light dark'>
 <title>Czas Pracy C+E</title>
-<link rel='stylesheet' href='style.css?v=2'>
+<link rel='stylesheet' href='style.css?v=3'>
 </head>
 <body>
 <h1>Czas Pracy C+E</h1>
-<div class='tabs'><button id='tHome' class='on'>Start</button><button id='tHist'>Historia</button><button id='tComp'>Rekompensaty</button><button id='tLists'>Listy</button></div>
+<div class='tabs'><button id='tHome' class='on'>Start</button><button id='tHist'>Historia</button><button id='tComp'>Rekompensaty</button><button id='tViol'>Przekroczenia</button><button id='tLists'>Listy</button></div>
 
 <div id='vHome'>
   <div class='status'><div class='big' id='stText'></div><div class='sub' id='stSub'></div></div>
@@ -19,6 +19,7 @@
   <button class='main' id='btnStop'>Zakończ pracę</button>
   <button class='add alt' id='btnChk'>Zabezpieczenie auta</button>
   <div class='note2' id='chkLast'></div>
+  <button class='add alt' id='btnNt'>Uwagi do ostatniej dniówki</button>
   <div class='box' id='dayBox' style='display:none'></div>
   <div id='impBox'></div>
   <div class='box' id='infoBox'></div>
@@ -42,6 +43,11 @@
 <div id='vComp' style='display:none'>
   <div id='compList'></div>
   <div class='note'>Rekompensata ma być odebrana jednym blokiem, dołączonym do odpoczynku trwającego co najmniej 9 h, najpóźniej do końca trzeciego tygodnia po tygodniu skrócenia. Tygodniem skrócenia jest tydzień (pon.–niedz.), w którym odpoczynek się zaczął. Rekompensata dotyczy tylko odpoczynków uznanych za tygodnie. Aplikacja podpowiada odebranie na podstawie zapisanych odstępów, a Ty je potwierdzasz.</div>
+</div>
+
+<div id='vViol' style='display:none'>
+  <div id='violList'></div>
+  <div class='note'>Przekroczenia wynikają z zapisanych okresów oraz z uwag, które oznaczysz jako przekroczenie. Każde wygasa po 56 dniach od dnia zdarzenia i wtedy trafia do archiwum.</div>
 </div>
 
 <div id='vLists' style='display:none'>
@@ -100,9 +106,25 @@
     <label for='edU1'>Miejsce rozładunku</label><select id='edU1'></select>
     <label for='edU2'>Drugie miejsce rozładunku (opcjonalnie)</label><select id='edU2'></select>
     <label for='edEp'>Miejsce zakończenia</label><select id='edEp'></select>
+    <label for='edBrk'>Pauza 9 h w środku dniówki</label>
+    <select id='edBrk'><option value=''>Nie</option><option value='1'>Tak</option></select>
+    <button class='add alt' id='edNt'>Uwagi</button>
     <div class='msg' id='edMsg'></div>
     <div class='btns'><button class='gray' id='edCancel'>Anuluj</button><button class='green' id='edSave'>Zapisz</button></div>
     <button class='delbtn' id='edDel'>Usuń wpis</button>
+  </div>
+</div>
+
+<div class='overlay' id='nt'>
+  <div class='dialog'>
+    <h2 id='ntTitle'></h2>
+    <label for='ntTxt'>Uwagi (notatka)</label>
+    <textarea id='ntTxt' rows='4' maxlength='300'></textarea>
+    <button class='dayrow' id='ntViol'></button>
+    <button class='dayrow' id='ntD10'></button>
+    <button class='dayrow red' id='ntX10'></button>
+    <div class='msg err' id='ntMsg'></div>
+    <div class='btns'><button class='gray' id='ntCancel'>Anuluj</button><button class='green' id='ntSave'>Zapisz</button></div>
   </div>
 </div>
 
@@ -122,10 +144,11 @@
   </div>
 </div>
 
-<script src='dane.js?v=2'></script>
-<script src='odpoczynki.js?v=2'></script>
-<script src='historia.js?v=2'></script>
-<script src='zabezpieczenie.js?v=2'></script>
-<script src='aplikacja.js?v=2'></script>
+<script src='dane.js?v=3'></script>
+<script src='odpoczynki.js?v=3'></script>
+<script src='historia.js?v=3'></script>
+<script src='zabezpieczenie.js?v=3'></script>
+<script src='uwagi.js?v=3'></script>
+<script src='aplikacja.js?v=3'></script>
 </body>
 </html>
