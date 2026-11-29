@@ -21,15 +21,20 @@ function overlapSet(){
 
 function analyze(){
   const now=Date.now();
-  const es=data.entries.map(x=>({id:x.id,s:+new Date(x.start),e:+new Date(x.end),crew:x.crew})).sort((a,b)=>a.s-b.s);
+  const es=data.entries.map(x=>({id:x.id,s:+new Date(x.start),e:+new Date(x.end),crew:x.crew,brk:x.brk,nt:x.nt})).sort((a,b)=>a.s-b.s);
   const os=data.open?+new Date(data.open):null;
   const F=[],L=[],gaps=[];
   let prev=null;
   es.forEach(x=>{
     const len=x.e-x.s,dh=len/H;
-    if(dh>21&&x.crew==='double')F.push({sev:'exceed',date:new Date(x.e),ref:x.id,text:'Dniówka dłuższa niż 21 h (załoga dwuosobowa): '+dur(len)});
-    else if(dh>15&&x.crew==='single')F.push({sev:'exceed',date:new Date(x.e),ref:x.id,text:'Dniówka dłuższa niż 15 h (jeden kierowca): '+dur(len)});
-    else if(dh>15&&!x.crew)F.push({sev:'check',date:new Date(x.e),ref:x.id,act:'crew',text:'Dniówka dłuższa niż 15 h: '+dur(len)+'. Uzupełnij, czy była załoga dwuosobowa'});
+    if(!x.brk&&dh>21&&x.crew==='double')F.push({sev:'exceed',date:new Date(x.e),ref:x.id,text:'Dniówka dłuższa niż 21 h (załoga dwuosobowa): '+dur(len)});
+    else if(!x.brk&&dh>15&&x.crew==='single')F.push({sev:'exceed',date:new Date(x.e),ref:x.id,text:'Dniówka dłuższa niż 15 h (jeden kierowca): '+dur(len)});
+    else if(!x.brk&&dh>15&&!x.crew)F.push({sev:'check',date:new Date(x.e),ref:x.id,act:'crew',text:'Dniówka dłuższa niż 15 h: '+dur(len)+'. Uzupełnij, czy była załoga dwuosobowa'});
+    if(x.nt){
+      const dd=fmtDay(new Date(x.e).toISOString());
+      if(x.nt.x10)F.push({sev:'exceed',date:new Date(x.e),ref:x.id,text:'Przekroczono 10 godzin jazdy ('+dd+')'});
+      if(x.nt.viol)F.push({sev:'exceed',date:new Date(x.e),ref:x.id,text:'Przekroczenie: '+(x.nt.txt||'bez opisu')+' ('+dd+')'});
+    }
     if(prev&&x.s>=prev.e)gaps.push({afterId:prev.id,s:prev.e,e:x.s,crew:prev.crew,len:prev.len});
     if(!prev||x.e>prev.e)prev={e:x.e,id:x.id,crew:x.crew,len:len};
   });
@@ -132,7 +137,7 @@ function analyze(){
       W=W1;
     }
   }
-  if(os!==null&&curAnchor!==null&&now>curAnchor+15*H){
+  if(os!==null&&curAnchor!==null&&now>curAnchor+15*H&&!(data.cur&&data.cur.brk)){
     L.push({sev:'exceed',text:'Od końca ostatniego odpoczynku minęło ponad 15 godzin (od '+fm(curAnchor)+'). Odpoczynek dzienny powinien już trwać, chyba że to załoga dwuosobowa'});
   }
 
