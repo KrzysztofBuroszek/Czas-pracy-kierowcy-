@@ -7,7 +7,7 @@
 <meta name='apple-mobile-web-app-title' content='Czas Pracy'>
 <meta name='color-scheme' content='light dark'>
 <title>Czas Pracy C+E</title>
-<link rel='stylesheet' href='style.css?v=3'>
+<link rel='stylesheet' href='style.css?v=4'>
 </head>
 <body>
 <h1>Czas Pracy C+E</h1>
@@ -28,7 +28,9 @@
 
 <div id='vHist' style='display:none'>
   <button class='add' id='btnAdd'>+ Dodaj wpis ręcznie</button>
+  <button class='add alt' id='btnLv'>+ Dodaj urlop</button>
   <button class='add alt' id='btnSearch'>Szukaj i filtry</button>
+  <div id='leaveList'></div>
   <div id='histList'></div>
   <div class='backup'>
     <h3>Kopia zapasowa</h3>
@@ -36,6 +38,7 @@
     <div class='btns'><button class='gray' id='btnExp'>Eksport</button><button class='gray' id='btnImp'>Import</button></div>
     <input type='file' id='fileImp' accept='.json,application/json' style='display:none'>
     <div class='msg' id='bkMsg'></div>
+    <button class='delbtn' id='btnReset'>Usuń wszystkie dane</button>
   </div>
   <div class='note'>Tygodnie liczone od poniedziałku do niedzieli. Przy wpisie widać odstęp po nim i jego rodzaj. Spośród przerw od 24 h aplikacja sama wybiera odpoczynek tygodniowy (najdłuższy w oknie 6 × 24 h od poprzedniego), pozostałe to dodatkowe wolne. Wybór możesz zmienić przyciskiem przy przerwie.</div>
 </div>
@@ -69,6 +72,7 @@
 <div class='sheet' id='sr'>
   <div class='sheethead'><h2>Szukaj w historii</h2><button class='gray' id='srClose'>Zamknij</button></div>
   <div class='box'>
+    <label for='srKind'>Pokaż</label><select id='srKind'><option value=''>Dniówki</option><option value='lv'>Urlopy</option></select>
     <label for='srFrom'>Od daty</label><input type='date' id='srFrom'>
     <label for='srTo'>Do daty</label><input type='date' id='srTo'>
     <label for='srSp'>Miejsce rozpoczęcia</label><select id='srSp'></select>
@@ -115,6 +119,19 @@
   </div>
 </div>
 
+<div class='overlay' id='lv' style='z-index:12'>
+  <div class='dialog'>
+    <h2 id='lvTitle'></h2>
+    <label for='lvFrom'>Od dnia</label>
+    <input type='date' id='lvFrom'>
+    <label for='lvTo'>Do dnia (włącznie)</label>
+    <input type='date' id='lvTo'>
+    <div class='msg err' id='lvMsg'></div>
+    <div class='btns'><button class='gray' id='lvCancel'>Anuluj</button><button class='green' id='lvSave'>Zapisz</button></div>
+    <button class='delbtn' id='lvDel'>Usuń urlop</button>
+  </div>
+</div>
+
 <div class='overlay' id='nt'>
   <div class='dialog'>
     <h2 id='ntTitle'></h2>
@@ -144,11 +161,12 @@
   </div>
 </div>
 
-<script src='dane.js?v=3'></script>
-<script src='odpoczynki.js?v=3'></script>
-<script src='historia.js?v=3'></script>
-<script src='zabezpieczenie.js?v=3'></script>
-<script src='uwagi.js?v=3'></script>
-<script src='aplikacja.js?v=3'></script>
+<script src='dane.js?v=4'></script>
+<script src='odpoczynki.js?v=4'></script>
+<script src='historia.js?v=4'></script>
+<script src='zabezpieczenie.js?v=4'></script>
+<script src='uwagi.js?v=4'></script>
+<script src='urlop.js?v=4'></script>
+<script src='aplikacja.js?v=4'></script>
 </body>
 </html>
