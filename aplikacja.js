@@ -137,6 +137,9 @@ function renderHist(){
         if(vt)r.appendChild(el('div','l3','Pojazd: '+vt));
         const pl=fmtPlaces(e);
         if(pl)r.appendChild(el('div','l3','Trasa: '+pl));
+        if(e.brk)r.appendChild(el('div','l3','Pauza 9 h w środku dniówki'));
+        if(e.nt&&e.nt.d10)r.appendChild(el('div','l3','Wykorzystano 10 godzin jazdy'));
+        if(e.nt&&e.nt.txt&&!e.nt.viol)r.appendChild(el('div','l3','Uwagi: '+e.nt.txt));
         const g=gm[e.id];
         if(g){
           r.appendChild(el('div','l3','Potem: '+dur(g.e-g.s)+(g.ongoing?' (trwa)':'')+' · '+gl(g)));
@@ -232,6 +235,7 @@ function renderDay(){
     m.onclick=()=>{c.unl.push('');save();renderAll()};
     b.appendChild(m);
   }
+  row('Pauza 9 h w środku dniówki',c.brk?'tak':'nie',()=>{c.brk=!c.brk;save();renderAll()});
 }
 
 function renameItem(key,old){
@@ -283,13 +287,15 @@ function renderLists(){
     box.appendChild(card);
   });
 }
-function renderAll(){renderHome();renderHist();renderComp();renderLists();renderSearch();renderChk()}
+function renderAll(){renderHome();renderHist();renderComp();renderLists();renderSearch();renderChk();renderViol();renderNtBtn()}
 
 function show(v){
   $('vHome').style.display=v==='home'?'block':'none';
   $('vHist').style.display=v==='hist'?'block':'none';
   $('vComp').style.display=v==='comp'?'block':'none';
   $('vLists').style.display=v==='lists'?'block':'none';
+  $('vViol').style.display=v==='viol'?'block':'none';
+  $('tViol').classList.toggle('on',v==='viol');
   $('tLists').classList.toggle('on',v==='lists');
   $('tHome').classList.toggle('on',v==='home');
   $('tHist').classList.toggle('on',v==='hist');
@@ -299,6 +305,7 @@ $('tHome').onclick=()=>show('home');
 $('tHist').onclick=()=>show('hist');
 $('tComp').onclick=()=>show('comp');
 $('tLists').onclick=()=>show('lists');
+$('tViol').onclick=()=>show('viol');
 
 let onYes=null;
 function ask(text,fn){$('cText').textContent=text;onYes=fn;$('ov').classList.add('show')}
@@ -341,10 +348,11 @@ $('btnStop').onclick=()=>ask('Zakończyć pracę teraz?',()=>{
   if(c.trl)ent.trl=c.trl;
   const un=(c.unl||[]).filter(Boolean);
   if(un.length)ent.unl=un;
+  if(c.brk)ent.brk=true;
   data.entries.push(ent);
   data.open=null;data.cur=null;
   save();renderAll();
-  const after=()=>{if(new Date(ent.end)-new Date(ent.start)>15*H)askCrew(ent.id)};
+  const after=()=>{if(!ent.brk&&new Date(ent.end)-new Date(ent.start)>15*H)askCrew(ent.id)};
   pick('Miejsce zakończenia','plc','',v=>{if(v){ent.ep=v;save();renderAll()}after()},after);
 });
 
@@ -353,7 +361,7 @@ function msg(t,c){$('edMsg').textContent=t;$('edMsg').className='msg '+c}
 function updateCrewBox(){
   const sv=$('edStart').value,ev=$('edEnd').value;
   let longDay=false;
-  if(sv&&ev)longDay=(new Date(ev)-new Date(sv))/H>15;
+  if(sv&&ev)longDay=(new Date(ev)-new Date(sv))/H>15&&$('edBrk').value!=='1';
   $('edCrewBox').style.display=longDay?'block':'none';
 }
 function openEditor(id){
@@ -364,6 +372,8 @@ function openEditor(id){
   $('edStart').value=e?toInput(e.start):toInput(now.toISOString());
   $('edEnd').value=e?toInput(e.end):toInput(now.toISOString());
   $('edCrew').value=e&&e.crew?e.crew:'';
+  $('edBrk').value=e&&e.brk?'1':'';
+  $('edNt').style.display=e?'block':'none';
   fillSel($('edSp'),'plc',e?e.sp||'':'');
   fillSel($('edVeh'),'veh',e?e.veh||'':lastUsed('veh'));
   fillSel($('edTrl'),'trl',e?e.trl||'':lastUsed('trl'));
@@ -380,6 +390,8 @@ function closeEd(){$('ed').classList.remove('show');edId=null}
 ['edStart','edEnd'].forEach(id=>{
   ['input','change'].forEach(ev=>$(id).addEventListener(ev,()=>{ovOk=false;$('edSave').textContent='Zapisz';msg('','');updateCrewBox()}));
 });
+$('edBrk').addEventListener('change',updateCrewBox);
+$('edNt').onclick=()=>{if(edId)openNotes(edId)};
 $('btnAdd').onclick=()=>openEditor(null);
 $('edCancel').onclick=closeEd;
 $('edSave').onclick=()=>{
@@ -387,7 +399,7 @@ $('edSave').onclick=()=>{
   if(!sv||!ev){msg('Uzupełnij początek i koniec.','err');return}
   const s=fromInput(sv),e=fromInput(ev);
   if(new Date(e)<=new Date(s)){msg('Koniec musi być później niż początek.','err');return}
-  const longDay=(new Date(e)-new Date(s))>15*H;
+  const longDay=(new Date(e)-new Date(s))>15*H&&$('edBrk').value!=='1';
   const crew=longDay?($('edCrew').value||undefined):undefined;
   if(longDay&&!crew){msg('Wybierz, czy była załoga dwuosobowa.','err');return}
   const ov=overlaps(s,e,edId);
@@ -399,7 +411,7 @@ $('edSave').onclick=()=>{
   }
   const nv=(v)=>(v&&v!=='__new')?v:undefined;
   const unl=[nv($('edU1').value),nv($('edU2').value)].filter(Boolean);
-  const fl={sp:nv($('edSp').value),veh:nv($('edVeh').value),trl:nv($('edTrl').value),unl:unl.length?unl:undefined,ep:nv($('edEp').value)};
+  const fl={sp:nv($('edSp').value),veh:nv($('edVeh').value),trl:nv($('edTrl').value),unl:unl.length?unl:undefined,ep:nv($('edEp').value),brk:$('edBrk').value==='1'?true:undefined};
   if(edId){const x=data.entries.find(y=>y.id===edId);x.start=s;x.end=e;x.crew=crew;Object.assign(x,fl)}
   else data.entries.push(Object.assign({id:uid(),start:s,end:e,crew:crew},fl));
   save();closeEd();renderAll();
@@ -448,6 +460,14 @@ $('fileImp').onchange=async()=>{
   const have=new Map(data.entries.map(x=>[kk(x),x]));
   const cs=v=>(typeof v==='string'&&v.trim())?v.trim().slice(0,60):'';
   const cu=a=>Array.isArray(a)?a.map(cs).filter(Boolean).slice(0,5):[];
+  const cn=n=>{
+    if(!n||typeof n!=='object')return null;
+    const o={},t=typeof n.txt==='string'?n.txt.trim().slice(0,300):'';
+    if(t)o.txt=t;
+    if(n.viol===true&&t)o.viol=true;
+    if(n.x10===true)o.x10=true;else if(n.d10===true)o.d10=true;
+    return Object.keys(o).length?o:null;
+  };
   let added=0,dup=0;
   inc.forEach(e=>{
     const crew=(e.crew==='single'||e.crew==='double')?e.crew:undefined;
@@ -456,6 +476,8 @@ $('fileImp').onchange=async()=>{
       dup++;
       const ex=have.get(key);
       if(!ex.crew&&crew)ex.crew=crew;
+      if(!ex.brk&&e.brk===true)ex.brk=true;
+      if(!ex.nt){const nn=cn(e.nt);if(nn)ex.nt=nn}
       ['sp','veh','trl','ep'].forEach(f=>{if(!ex[f]&&cs(e[f]))ex[f]=cs(e[f])});
       if(!(ex.unl&&ex.unl.length)){const u=cu(e.unl);if(u.length)ex.unl=u}
       return;
@@ -463,6 +485,8 @@ $('fileImp').onchange=async()=>{
     const ne={id:uid(),start:new Date(e.start).toISOString(),end:new Date(e.end).toISOString(),crew:crew};
     ['sp','veh','trl','ep'].forEach(f=>{if(cs(e[f]))ne[f]=cs(e[f])});
     const u=cu(e.unl);if(u.length)ne.unl=u;
+    if(e.brk===true)ne.brk=true;
+    const nn=cn(e.nt);if(nn)ne.nt=nn;
     have.set(key,ne);
     data.entries.push(ne);
     added++;
