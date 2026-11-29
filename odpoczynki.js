@@ -127,7 +127,7 @@ function analyze(){
       const W1=addDays(W,7),W2=addDays(W,14);
       if(now>=W1){
         let tot=0,reg=0;
-        dr.forEach(r=>{if(r.s<W2&&r.e>W){tot++;if(r.h>=45)reg++}});
+        dr.forEach(r=>{if(r.s<W2&&r.e>W){tot+=1+Math.floor((Math.min(r.e,W2)-Math.max(r.s,W))/(7*D));if(r.h>=45)reg++}});
         if(!(tot>=2&&reg>=1)){
           const per='Tygodnie '+fmtShort(new Date(W))+' – '+fmtShort(new Date(W2-1));
           if(now>=W2)F.push({sev:'exceed',date:new Date(W2-1),ref:null,text:per+': brak wymaganych odpoczynków tygodniowych (dwa regularne albo regularny i skrócony). Znalezione: regularne '+reg+', skrócone '+(tot-reg)});
