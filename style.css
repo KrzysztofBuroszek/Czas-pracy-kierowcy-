@@ -3,8 +3,8 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 24px)}
 h1{font-size:20px;margin:18px 0 10px}
-.tabs{display:flex;gap:6px;margin-bottom:8px}
-.tabs button{flex:1;border:0;border-radius:12px;padding:12px 2px;font-size:14px;font-weight:600;background:var(--card);color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tabs button{flex:1 1 28%;border:0;border-radius:12px;padding:12px 2px;font-size:14px;font-weight:600;background:var(--card);color:var(--muted)}
 .tabs button.on{background:var(--text);color:var(--bg)}
 .status{background:var(--card);border-radius:16px;padding:18px;margin:12px 0}
 .status .big{font-size:26px;font-weight:700}
@@ -20,6 +20,8 @@ button.main:disabled{opacity:.35}
 .imp b{display:block;font-size:15px;margin-bottom:2px}
 .imp small{display:block;opacity:.85;margin-top:2px}
 .imp.exceed{background:var(--badbg);color:var(--bad)}
+.imp.old{background:var(--line);color:var(--muted)}
+.dayrow.red{color:var(--bad);font-weight:700}
 .imp.check{background:var(--warnbg);color:var(--warn)}
 .kv{padding:8px 0}
 .kv .k{color:var(--muted);font-size:13px}
@@ -57,6 +59,7 @@ button.main:disabled{opacity:.35}
 .overlay.show{display:flex}
 #ed{z-index:10}
 #pk{z-index:18}
+#nt{z-index:12}
 #cr{z-index:15}
 #ov{z-index:20}
 .dialog{background:var(--card);border-radius:18px;padding:22px;width:100%;max-width:340px}
@@ -68,7 +71,7 @@ button.main:disabled{opacity:.35}
 .green{background:var(--start);color:#fff}
 .delbtn{display:block;width:100%;border:0;background:none;color:var(--stop);font-size:16px;font-weight:600;padding:14px;margin-top:6px}
 label{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
-input[type=datetime-local],input[type=date],select{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);min-height:46px}
+input[type=datetime-local],input[type=date],select,textarea{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);min-height:46px}
 .msg{font-size:14px;margin:12px 0 0;border-radius:10px}
 .msg.err{color:var(--stop)}
 .msg.warn{color:var(--warn);background:var(--warnbg);padding:8px 10px}
