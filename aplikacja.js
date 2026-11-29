@@ -287,7 +287,7 @@ function renderLists(){
     box.appendChild(card);
   });
 }
-function renderAll(){renderHome();renderHist();renderComp();renderLists();renderSearch();renderChk();renderViol();renderNtBtn()}
+function renderAll(){renderHome();renderHist();renderComp();renderLists();renderSearch();renderChk();renderViol();renderNtBtn();renderLeaves()}
 
 function show(v){
   $('vHome').style.display=v==='home'?'block':'none';
@@ -424,7 +424,7 @@ $('edDel').onclick=()=>ask('Usunąć ten wpis?',()=>{
 function bk(t,c){$('bkMsg').textContent=t;$('bkMsg').className='msg '+c}
 function stamp(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())}
 $('btnExp').onclick=async()=>{
-  const payload={app:'czas-pracy-ce',version:4,exported:new Date().toISOString(),entries:data.entries,open:data.open,cur:data.cur,comp:data.comp,wk:data.wk,lists:data.lists,checks:data.checks};
+  const payload={app:'czas-pracy-ce',version:4,exported:new Date().toISOString(),entries:data.entries,open:data.open,cur:data.cur,comp:data.comp,wk:data.wk,lists:data.lists,checks:data.checks,leaves:data.leaves};
   const name='czas-pracy-'+stamp()+'.json';
   const file=new File([JSON.stringify(payload,null,1)],name,{type:'application/json'});
   try{
@@ -446,7 +446,7 @@ $('btnImp').onclick=()=>{$('fileImp').value='';$('fileImp').click()};
 $('fileImp').onchange=async()=>{
   const f=$('fileImp').files[0];
   if(!f)return;
-  let inc,incComp={},incWk={},incLists={},incChecks=[];
+  let inc,incComp={},incWk={},incLists={},incChecks=[],incLeaves=[];
   try{
     const d=JSON.parse(await f.text());
     if(!d||d.app!=='czas-pracy-ce'||!Array.isArray(d.entries))throw new Error('x');
@@ -455,6 +455,7 @@ $('fileImp').onchange=async()=>{
     if(d.wk&&typeof d.wk==='object')incWk=d.wk;
     if(d.lists&&typeof d.lists==='object')incLists=d.lists;
     if(Array.isArray(d.checks))incChecks=d.checks;
+    if(Array.isArray(d.leaves))incLeaves=d.leaves;
   }catch(e){bk('To nie jest poprawny plik kopii Czas Pracy.','err');return}
   const kk=e=>new Date(e.start).getTime()+'|'+new Date(e.end).getTime();
   const have=new Map(data.entries.map(x=>[kk(x),x]));
@@ -497,6 +498,10 @@ $('fileImp').onchange=async()=>{
     if(c&&c.at&&!isNaN(new Date(c.at))&&!data.checks.some(x=>x.at===c.at)){
       data.checks.push({id:uid(),at:new Date(c.at).toISOString(),done:cu(c.done),miss:cu(c.miss)});
     }
+  });
+  const dok=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(new Date(v));
+  incLeaves.forEach(l=>{
+    if(l&&dok(l.from)&&dok(l.to)&&l.to>=l.from&&!data.leaves.some(x=>x.from===l.from&&x.to===l.to))data.leaves.push({id:uid(),from:l.from,to:l.to});
   });
   ['veh','trl','plc','chk'].forEach(k=>{if(Array.isArray(incLists[k]))incLists[k].forEach(v=>{if(cs(v))addToList(k,v)})});
   data.entries.forEach(e=>{
