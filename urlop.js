@@ -56,6 +56,7 @@ function renderLeaves(){
   box.appendChild(card);
 }
 function doReset(){
+  snapBak('pre');
   try{localStorage.removeItem(KEY)}catch(e){}
   data=load();
   openWeeks=null;

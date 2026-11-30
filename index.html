@@ -7,7 +7,7 @@
 <meta name='apple-mobile-web-app-title' content='Czas Pracy'>
 <meta name='color-scheme' content='light dark'>
 <title>Czas Pracy C+E</title>
-<link rel='stylesheet' href='style.css?v=4'>
+<link rel='stylesheet' href='style.css?v=5'>
 </head>
 <body>
 <h1>Czas Pracy C+E</h1>
@@ -15,6 +15,7 @@
 
 <div id='vHome'>
   <div class='status'><div class='big' id='stText'></div><div class='sub' id='stSub'></div></div>
+  <div id='bakBox'></div>
   <button class='main' id='btnStart'>Rozpocznij pracę</button>
   <button class='main' id='btnStop'>Zakończ pracę</button>
   <button class='add alt' id='btnChk'>Zabezpieczenie auta</button>
@@ -38,6 +39,7 @@
     <div class='btns'><button class='gray' id='btnExp'>Eksport</button><button class='gray' id='btnImp'>Import</button></div>
     <input type='file' id='fileImp' accept='.json,application/json' style='display:none'>
     <div class='msg' id='bkMsg'></div>
+    <button class='mini' id='btnRest'>Przywróć z kopii w telefonie</button>
     <button class='delbtn' id='btnReset'>Usuń wszystkie dane</button>
   </div>
   <div class='note'>Tygodnie liczone od poniedziałku do niedzieli. Przy wpisie widać odstęp po nim i jego rodzaj. Spośród przerw od 24 h aplikacja sama wybiera odpoczynek tygodniowy (najdłuższy w oknie 6 × 24 h od poprzedniego), pozostałe to dodatkowe wolne. Wybór możesz zmienić przyciskiem przy przerwie.</div>
@@ -119,6 +121,14 @@
   </div>
 </div>
 
+<div class='overlay' id='bkd' style='z-index:12'>
+  <div class='dialog'>
+    <h2>Kopie w telefonie</h2>
+    <div id='bkdList'></div>
+    <div class='btns'><button class='gray' id='bkdClose'>Zamknij</button></div>
+  </div>
+</div>
+
 <div class='overlay' id='lv' style='z-index:12'>
   <div class='dialog'>
     <h2 id='lvTitle'></h2>
@@ -161,12 +171,13 @@
   </div>
 </div>
 
-<script src='dane.js?v=4'></script>
-<script src='odpoczynki.js?v=4'></script>
-<script src='historia.js?v=4'></script>
-<script src='zabezpieczenie.js?v=4'></script>
-<script src='uwagi.js?v=4'></script>
-<script src='urlop.js?v=4'></script>
-<script src='aplikacja.js?v=4'></script>
+<script src='dane.js?v=5'></script>
+<script src='odpoczynki.js?v=5'></script>
+<script src='historia.js?v=5'></script>
+<script src='zabezpieczenie.js?v=5'></script>
+<script src='uwagi.js?v=5'></script>
+<script src='urlop.js?v=5'></script>
+<script src='kopia.js?v=5'></script>
+<script src='aplikacja.js?v=5'></script>
 </body>
 </html>

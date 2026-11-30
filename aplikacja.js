@@ -287,7 +287,7 @@ function renderLists(){
     box.appendChild(card);
   });
 }
-function renderAll(){renderHome();renderHist();renderComp();renderLists();renderSearch();renderChk();renderViol();renderNtBtn();renderLeaves()}
+function renderAll(){renderHome();renderHist();renderComp();renderLists();renderSearch();renderChk();renderViol();renderNtBtn();renderLeaves();renderBak()}
 
 function show(v){
   $('vHome').style.display=v==='home'?'block':'none';
@@ -430,6 +430,7 @@ $('btnExp').onclick=async()=>{
   try{
     if(navigator.canShare&&navigator.canShare({files:[file]})){
       await navigator.share({files:[file]});
+      markExport();
       bk('Eksport gotowy: '+name,'');
       return;
     }
@@ -440,6 +441,7 @@ $('btnExp').onclick=async()=>{
   a.href=URL.createObjectURL(file);
   a.download=name;
   document.body.appendChild(a);a.click();a.remove();
+  markExport();
   bk('Pobrano plik: '+name,'');
 };
 $('btnImp').onclick=()=>{$('fileImp').value='';$('fileImp').click()};
@@ -469,6 +471,7 @@ $('fileImp').onchange=async()=>{
     if(n.x10===true)o.x10=true;else if(n.d10===true)o.d10=true;
     return Object.keys(o).length?o:null;
   };
+  snapBak('pre');
   let added=0,dup=0;
   inc.forEach(e=>{
     const crew=(e.crew==='single'||e.crew==='double')?e.crew:undefined;
@@ -508,7 +511,7 @@ $('fileImp').onchange=async()=>{
     if(e.veh)addToList('veh',e.veh);if(e.trl)addToList('trl',e.trl);
     [e.sp,e.ep].concat(e.unl||[]).forEach(v=>{if(v)addToList('plc',v)});
   });
-  save();renderAll();
+  save();snapBak('import');renderAll();
   const nov=overlapSet().size;
   bk('Dodano wpisów: '+added+', pominięto duplikatów: '+dup+(nov?'. Uwaga: wpisy z ⚠ nakładają się, sprawdź je w historii.':'.'),nov?'warn':'');
 };
