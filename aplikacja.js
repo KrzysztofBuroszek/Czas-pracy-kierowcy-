@@ -176,19 +176,15 @@ function renderComp(){
     body.appendChild(el('div','l2','Od '+fm(c.from)));
     body.appendChild(el('div','l2','Do odebrania: '+dur(c.c*H)+' · najpóźniej do '+fmtDate(new Date(c.deadline-1))+' (koniec niedzieli)'));
     if(c.status==='done'){
-      body.appendChild(el('div','okline','Odebrana (potwierdzone)'));
-      const b=el('button','mini','Cofnij potwierdzenie');
-      b.onclick=()=>{delete data.comp[c.key];save();renderAll()};
-      body.appendChild(b);
-    }else if(c.status==='maybe'){
-      body.appendChild(el('div','warnline','Prawdopodobnie odebrana: odstęp '+dur(c.cand.h*H)+' (od '+fm(c.cand.s)+')'));
-      const b=el('button','mini','Potwierdź odebranie');
-      b.onclick=()=>{data.comp[c.key]=true;save();renderAll()};
+      body.appendChild(el('div','okline',c.cand?'Odebrana automatycznie: odstęp '+dur(c.cand.h*H)+' (od '+fm(c.cand.s)+')':'Odebrana (potwierdzone)'));
+      const b=el('button','mini','Nie uznawaj jako odebranej');
+      b.onclick=()=>{data.comp[c.key]=false;save();renderAll()};
       body.appendChild(b);
     }else if(c.status==='late'){
       body.appendChild(el('div','badline','Po terminie: rekompensata nie została odebrana'));
     }else{
       body.appendChild(el('div','l3','Do odebrania'));
+      if(data.comp&&data.comp[c.key]===false){const b=el('button','mini','Przywróć automatyczne rozliczanie');b.onclick=()=>{delete data.comp[c.key];save();renderAll()};body.appendChild(b)}
     }
     card.appendChild(body);
     box.appendChild(card);

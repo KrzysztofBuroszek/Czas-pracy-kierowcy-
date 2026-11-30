@@ -111,9 +111,9 @@ function analyze(){
   });
   const used=new Set();
   comps.forEach(c=>{
-    if(data.comp&&data.comp[c.key]){c.status='done';return}
-    const cd=gaps.find(g=>!g.ongoing&&!used.has(g)&&g.s>=c.end&&g.e<=c.deadline&&(g.des?g.h>=45+c.c:g.h>=9+c.c));
-    if(cd){used.add(cd);c.cand=cd;c.status='maybe'}
+    if(data.comp&&data.comp[c.key]===true){c.status='done';return}
+    const cd=(data.comp&&data.comp[c.key]===false)?null:gaps.find(g=>!g.ongoing&&!used.has(g)&&g.s>=c.end&&g.e<=c.deadline&&(g.des?g.h>=45+c.c:g.h>=9+c.c));
+    if(cd){used.add(cd);c.cand=cd;c.status='done'}
     else if(now>c.deadline){
       c.status='late';
       F.push({sev:'exceed',date:new Date(c.deadline),ref:null,text:'Nieodebrana rekompensata '+dur(c.c*H)+' za skrócony odpoczynek tygodniowy z '+fmtDay(new Date(c.from).toISOString())});

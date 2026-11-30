@@ -83,7 +83,7 @@ input[type=datetime-local],input[type=date],select,textarea{width:100%;font-size
 .sum{font-weight:600;font-size:15px}
 h1 .ver{color:var(--muted);font-weight:500;margin-left:6px}
 .toolrow{display:flex;gap:8px}
-.toolrow .add{flex:1;padding:14px 4px;font-size:15px;margin:10px 0}
+.toolrow .add{flex:1;padding:14px 2px;font-size:14px;margin:10px 0}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 .g2 select{padding:10px 6px;font-size:15px}
 .g2 label{margin-top:8px}
