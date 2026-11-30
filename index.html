@@ -5,12 +5,13 @@
 <meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'>
 <meta name='apple-mobile-web-app-capable' content='yes'>
 <meta name='apple-mobile-web-app-title' content='Czas Pracy'>
-<meta name='color-scheme' content='light dark'>
+<meta name='color-scheme' content='dark'>
+<meta name='theme-color' content='#000000'>
 <title>Czas Pracy C+E</title>
-<link rel='stylesheet' href='style.css?v=5'>
+<link rel='stylesheet' href='style.css?v=6'>
 </head>
 <body>
-<h1>Czas Pracy C+E</h1>
+<h1>Czas Pracy C+E <span class='ver' id='ver'>Beta 0.8</span></h1>
 <div class='tabs'><button id='tHome' class='on'>Start</button><button id='tHist'>Historia</button><button id='tComp'>Rekompensaty</button><button id='tViol'>Przekroczenia</button><button id='tLists'>Listy</button></div>
 
 <div id='vHome'>
@@ -25,13 +26,10 @@
   <div id='impBox'></div>
   <div class='box' id='infoBox'></div>
   <div class='note'>Narzędzie pomocnicze. Wyniki to obliczony odstęp na podstawie zapisanych okresów pracy, a nie potwierdzona zgodność z przepisami. Nie zastępuje tachografu ani formalnej ewidencji. Dane zapisują się tylko na tym urządzeniu.</div>
-  <div class='note2' id='ver'>Wersja: Beta 0.7</div>
 </div>
 
 <div id='vHist' style='display:none'>
-  <button class='add' id='btnAdd'>+ Dodaj wpis ręcznie</button>
-  <button class='add alt' id='btnLv'>+ Dodaj urlop</button>
-  <button class='add alt' id='btnSearch'>Szukaj i filtry</button>
+  <div class='toolrow'><button class='add' id='btnAdd'>+ Wpis</button><button class='add alt' id='btnLv'>+ Urlop</button><button class='add alt' id='btnSearch'>Szukaj</button></div>
   <div id='leaveList'></div>
   <div id='histList'></div>
   <div class='backup'>
@@ -107,17 +105,19 @@
       <label for='edCrew'>Dniówka dłuższa niż 15 h: załoga</label>
       <select id='edCrew'><option value=''>Wybierz…</option><option value='single'>Jeden kierowca</option><option value='double'>Załoga dwuosobowa</option></select>
     </div>
-    <label for='edSp'>Miejsce rozpoczęcia</label><select id='edSp'></select>
-    <label for='edVeh'>Pojazd</label><select id='edVeh'></select>
-    <label for='edTrl'>Naczepa</label><select id='edTrl'></select>
-    <label for='edU1'>Miejsce rozładunku</label><select id='edU1'></select>
-    <label for='edU2'>Drugie miejsce rozładunku (opcjonalnie)</label><select id='edU2'></select>
-    <label for='edEp'>Miejsce zakończenia</label><select id='edEp'></select>
+    <div class='g2'>
+      <div><label for='edSp'>Start z</label><select id='edSp'></select></div>
+      <div><label for='edEp'>Koniec w</label><select id='edEp'></select></div>
+      <div><label for='edVeh'>Pojazd</label><select id='edVeh'></select></div>
+      <div><label for='edTrl'>Naczepa</label><select id='edTrl'></select></div>
+      <div><label for='edU1'>Rozładunek</label><select id='edU1'></select></div>
+      <div><label for='edU2'>Rozładunek 2</label><select id='edU2'></select></div>
+    </div>
     <label for='edBrk'>Pauza 9 h w środku dniówki</label>
     <select id='edBrk'><option value=''>Nie</option><option value='1'>Tak</option></select>
     <button class='add alt' id='edNt'>Uwagi</button>
     <div class='msg' id='edMsg'></div>
-    <div class='btns'><button class='gray' id='edCancel'>Anuluj</button><button class='green' id='edSave'>Zapisz</button></div>
+    <div class='btns stick'><button class='gray' id='edCancel'>Anuluj</button><button class='green' id='edSave'>Zapisz</button></div>
     <button class='delbtn' id='edDel'>Usuń wpis</button>
   </div>
 </div>
@@ -172,13 +172,13 @@
   </div>
 </div>
 
-<script src='dane.js?v=5'></script>
-<script src='odpoczynki.js?v=5'></script>
-<script src='historia.js?v=5'></script>
-<script src='zabezpieczenie.js?v=5'></script>
-<script src='uwagi.js?v=5'></script>
-<script src='urlop.js?v=5'></script>
-<script src='kopia.js?v=5'></script>
-<script src='aplikacja.js?v=5'></script>
+<script src='dane.js?v=6'></script>
+<script src='odpoczynki.js?v=6'></script>
+<script src='historia.js?v=6'></script>
+<script src='zabezpieczenie.js?v=6'></script>
+<script src='uwagi.js?v=6'></script>
+<script src='urlop.js?v=6'></script>
+<script src='kopia.js?v=6'></script>
+<script src='aplikacja.js?v=6'></script>
 </body>
 </html>

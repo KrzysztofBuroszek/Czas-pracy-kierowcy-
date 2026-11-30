@@ -20,6 +20,7 @@ function fmtTime(iso){return new Date(iso).toLocaleTimeString('pl-PL',{hour:'2-d
 function fmtDay(iso){return new Date(iso).toLocaleDateString('pl-PL',{weekday:'short',day:'numeric',month:'numeric'})}
 function fmtShort(d){return d.toLocaleDateString('pl-PL',{day:'numeric',month:'short'})}
 function fmtDate(d){return d.toLocaleDateString('pl-PL')}
+function old57(d){return new Date(d).getTime()<Date.now()-57*864e5}
 function plus56(d){const x=new Date(d);x.setDate(x.getDate()+56);return x}
 function sameDay(a,b){return new Date(a).toDateString()===new Date(b).toDateString()}
 function dur(ms){const m=Math.round(ms/60000);return Math.floor(m/60)+' h '+pad(m%60)+' min'}

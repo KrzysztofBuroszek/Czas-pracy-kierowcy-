@@ -48,7 +48,7 @@ function renderViol(){
   const box=$('violList');
   box.textContent='';
   const A=analyze(),now=Date.now();
-  const all=A.findings.filter(f=>f.sev==='exceed').sort((a,b)=>b.date-a.date);
+  const all=A.findings.filter(f=>f.sev==='exceed'&&!old57(f.date)).sort((a,b)=>b.date-a.date);
   const cur=all.filter(f=>plus56(f.date)>now);
   const old=all.filter(f=>plus56(f.date)<=now);
   const sec=(title,list,arch)=>{

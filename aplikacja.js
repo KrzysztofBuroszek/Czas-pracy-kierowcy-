@@ -30,7 +30,7 @@ function renderHome(){
 
   renderDay();
   const ib=$('impBox');ib.textContent='';
-  const items=A.findings.filter(f=>plus56(f.date)>now).sort((a,b)=>b.date-a.date);
+  const items=A.findings.filter(f=>plus56(f.date)>now&&!old57(f.date)).sort((a,b)=>b.date-a.date);
   if(items.length||A.live.length){
     const b=el('div','box');
     b.appendChild(el('h3',null,'Ważne'));
@@ -164,8 +164,10 @@ function renderComp(){
   const A=analyze();
   const box=$('compList');
   box.textContent='';
-  if(!A.comps.length){box.appendChild(el('div','empty','Brak skróconych odpoczynków tygodniowych w zapisanych danych.'));return}
-  A.comps.slice().sort((a,b)=>b.from-a.from).forEach(c=>{
+  const cl=A.comps.filter(c=>!old57(c.from));
+  if(!cl.length){box.appendChild(el('div','empty','Brak skróconych odpoczynków tygodniowych z ostatnich 57 dni.'));return}
+  cl.sort((a,b)=>b.from-a.from);
+  cl.forEach(c=>{
     const card=el('div','week');
     const body=el('div','hrow');
     body.style.borderTop='0';
@@ -264,12 +266,18 @@ function renameItem(key,old){
   }
   save();renderAll();
 }
+const listOpen={};
 function renderLists(){
   const box=$('listsBox');box.textContent='';
   [['veh','Pojazdy (numery rejestracyjne)'],['trl','Naczepy'],['plc','Miejsca (start, rozładunek, koniec)'],['chk','Lista kontrolna zabezpieczenia auta']].forEach(a=>{
     const key=a[0];
     const card=el('div','week');
-    card.appendChild(el('div','listhead',a[1]));
+    const hd=el('button','listhead',null);
+    hd.appendChild(el('span',null,a[1]));
+    hd.appendChild(el('span','arrow',listOpen[key]?'▾':'▸'));
+    hd.onclick=()=>{listOpen[key]=!listOpen[key];renderLists()};
+    card.appendChild(hd);
+    if(!listOpen[key]){box.appendChild(card);return}
     const items=sortedList(key);
     if(!items.length){const e=el('div','empty','Lista jest pusta');e.style.padding='10px 0';card.appendChild(e)}
     items.forEach(x=>{
