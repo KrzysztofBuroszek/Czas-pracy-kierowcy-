@@ -291,12 +291,14 @@ function renderLists(){
     box.appendChild(card);
   });
 }
-function renderAll(){renderHome();renderHist();renderComp();renderLists();renderSearch();renderChk();renderViol();renderNtBtn();renderLeaves();renderBak()}
+function renderAll(){renderHome();renderHist();renderComp();renderLists();renderSearch();renderChk();renderViol();renderNtBtn();renderLeaves();renderBak();renderView()}
 
 function show(v){
   $('vHome').style.display=v==='home'?'block':'none';
   $('vHist').style.display=v==='hist'?'block':'none';
   $('vComp').style.display=v==='comp'?'block':'none';
+  $('vView').style.display=v==='view'?'block':'none';
+  $('tView').classList.toggle('on',v==='view');
   $('vLists').style.display=v==='lists'?'block':'none';
   $('vViol').style.display=v==='viol'?'block':'none';
   $('tViol').classList.toggle('on',v==='viol');
@@ -309,6 +311,7 @@ $('tHome').onclick=()=>show('home');
 $('tHist').onclick=()=>show('hist');
 $('tComp').onclick=()=>show('comp');
 $('tLists').onclick=()=>show('lists');
+$('tView').onclick=()=>{wvMon=null;renderView();show('view')};
 $('tViol').onclick=()=>show('viol');
 
 let onYes=null;

@@ -1,0 +1,728 @@
+{
+ "app": "czas-pracy-ce",
+ "version": 4,
+ "exported": "2026-12-01T07:16:19.219Z",
+ "entries": [
+  {
+   "id": "mx3jgbu6ccr4k",
+   "start": "2026-08-04T00:49:00.000Z",
+   "end": "2026-08-04T15:00:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "unl": [
+    "Enz"
+   ]
+  },
+  {
+   "id": "mx3jgbu6l32nw",
+   "start": "2026-08-06T00:50:00.000Z",
+   "end": "2026-08-06T14:28:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL73703",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ],
+   "nt": {
+    "d10": true
+   }
+  },
+  {
+   "id": "mx3jgbu6htpea",
+   "start": "2026-08-08T17:42:00.000Z",
+   "end": "2026-08-09T09:31:00.000Z",
+   "crew": "double",
+   "sp": "Gorzyczki",
+   "veh": "DGL82835",
+   "trl": "DGL75320",
+   "ep": "Gorzyczki",
+   "unl": [
+    "Alhaming"
+   ]
+  },
+  {
+   "id": "mx3jgbu65zytv",
+   "start": "2026-08-10T00:56:00.000Z",
+   "end": "2026-08-10T14:32:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70703",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ],
+   "nt": {
+    "txt": "Wymiana auta w Gorzyczkach",
+    "d10": true
+   }
+  },
+  {
+   "id": "mx3jgbu6ud1h1",
+   "start": "2026-08-12T00:49:00.000Z",
+   "end": "2026-08-12T13:17:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ]
+  },
+  {
+   "id": "mx3jgbu623fxv",
+   "start": "2026-08-14T00:53:00.000Z",
+   "end": "2026-08-14T13:15:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ]
+  },
+  {
+   "id": "mx3jgbu6lglta",
+   "start": "2026-08-16T08:48:00.000Z",
+   "end": "2026-08-16T14:45:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL75624",
+   "trl": "DGL81649",
+   "ep": "Gliwice",
+   "unl": [
+    "WRO2"
+   ]
+  },
+  {
+   "id": "mx3jgbu6jg1w5",
+   "start": "2026-08-18T00:51:00.000Z",
+   "end": "2026-08-18T13:09:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ]
+  },
+  {
+   "id": "mx3jgbu6aa1k5",
+   "start": "2026-08-20T00:41:00.000Z",
+   "end": "2026-08-20T12:49:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ],
+   "nt": {
+    "d10": true
+   }
+  },
+  {
+   "id": "mx3jgbu6yjckt",
+   "start": "2026-08-22T00:50:00.000Z",
+   "end": "2026-08-22T14:51:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ],
+   "nt": {
+    "d10": true
+   }
+  },
+  {
+   "id": "mx3jgbu6grgzf",
+   "start": "2026-08-24T00:46:00.000Z",
+   "end": "2026-08-24T14:12:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ],
+   "nt": {
+    "d10": true
+   }
+  },
+  {
+   "id": "mx3jgbu6m9dvz",
+   "start": "2026-08-26T00:49:00.000Z",
+   "end": "2026-08-26T13:30:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ],
+   "nt": {
+    "d10": true
+   }
+  },
+  {
+   "id": "mx3jgbu6by1t1",
+   "start": "2026-08-29T21:15:00.000Z",
+   "end": "2026-08-30T07:37:00.000Z",
+   "sp": "Gorzyczki",
+   "veh": "DGL67531",
+   "ep": "Gorzyczki",
+   "unl": [
+    "Enz"
+   ]
+  },
+  {
+   "id": "mx3jgbu6tkiud",
+   "start": "2026-09-01T00:45:00.000Z",
+   "end": "2026-09-01T13:38:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "trl": "DGL69418",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ],
+   "nt": {
+    "txt": "Brak wpisu Austria",
+    "d10": true
+   }
+  },
+  {
+   "id": "mx3jgbu6wewh6",
+   "start": "2026-09-03T00:45:00.000Z",
+   "end": "2026-09-03T12:53:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "trl": "DGL69418",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ]
+  },
+  {
+   "id": "mx3jgbu6vm38b",
+   "start": "2026-09-05T00:45:00.000Z",
+   "end": "2026-09-05T12:47:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ],
+   "nt": {
+    "d10": true
+   }
+  },
+  {
+   "id": "mx3jgbu6j31ig",
+   "start": "2026-09-08T00:46:00.000Z",
+   "end": "2026-09-08T13:51:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "trl": "DGL69418",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ],
+   "nt": {
+    "txt": "Solo",
+    "d10": true
+   }
+  },
+  {
+   "id": "mx3jgbu627hn3",
+   "start": "2026-09-11T00:26:00.000Z",
+   "end": "2026-09-11T14:49:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL76578",
+   "trl": "DGL81648",
+   "ep": "Gliwice",
+   "unl": [
+    "Wiedeń 11"
+   ],
+   "nt": {
+    "d10": true
+   }
+  },
+  {
+   "id": "mx3jgbu6n071i",
+   "start": "2026-09-12T19:45:00.000Z",
+   "end": "2026-09-13T09:00:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "trl": "DGL69418",
+   "ep": "Gliwice",
+   "unl": [
+    "Wien 4",
+    "Wien 3"
+   ],
+   "nt": {
+    "txt": "Ja jako pierwszy"
+   }
+  },
+  {
+   "id": "mx3jgbu6rgau2",
+   "start": "2026-09-15T01:03:00.000Z",
+   "end": "2026-09-15T14:08:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "trl": "DGL69418",
+   "ep": "Gorzyczki",
+   "unl": [
+    "Enz"
+   ],
+   "nt": {
+    "txt": "Kasia z mszany mnie zabrała"
+   }
+  },
+  {
+   "id": "mx3jgbu6mvbvn",
+   "start": "2026-09-17T00:54:00.000Z",
+   "end": "2026-09-17T14:06:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "trl": "DGL69418",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ],
+   "nt": {
+    "d10": true
+   }
+  },
+  {
+   "id": "mx3jgbu6xxb9p",
+   "start": "2026-09-19T00:49:00.000Z",
+   "end": "2026-09-19T12:37:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "trl": "DGL69418",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ],
+   "nt": {
+    "d10": true
+   }
+  },
+  {
+   "id": "mx3jgbu6gkaaz",
+   "start": "2026-09-21T00:47:00.000Z",
+   "end": "2026-09-21T22:27:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "trl": "DGL69418",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ],
+   "brk": true
+  },
+  {
+   "id": "mx3jgbu6xpvv8",
+   "start": "2026-09-23T00:45:00.000Z",
+   "end": "2026-09-23T13:49:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "trl": "DGL69418",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ],
+   "nt": {
+    "txt": "Czerwone światło w Austrii karetka lub coś podobnego jechało",
+    "d10": true
+   }
+  },
+  {
+   "id": "mx3jgbu6mt56i",
+   "start": "2026-09-25T00:48:00.000Z",
+   "end": "2026-09-25T13:07:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "trl": "DGL69418",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ],
+   "nt": {
+    "d10": true
+   }
+  },
+  {
+   "id": "mx3jgbu6e7yha",
+   "start": "2026-09-29T00:47:00.000Z",
+   "end": "2026-09-29T15:05:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "trl": "DGL69418",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ],
+   "nt": {
+    "d10": true
+   }
+  },
+  {
+   "id": "mx3jgbu6u832a",
+   "start": "2026-10-01T00:52:00.000Z",
+   "end": "2026-10-01T21:30:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "trl": "DGL69418",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ],
+   "brk": true
+  },
+  {
+   "id": "mx3jgbu67lffe",
+   "start": "2026-10-03T00:48:00.000Z",
+   "end": "2026-10-03T13:36:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "trl": "DGL69418",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ]
+  },
+  {
+   "id": "mx3jgbu6ch5al",
+   "start": "2026-10-05T03:14:00.000Z",
+   "end": "2026-10-06T00:30:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL76578",
+   "trl": "DGL81648",
+   "ep": "Gliwice",
+   "unl": [
+    "Wiedeń 10"
+   ],
+   "brk": true
+  },
+  {
+   "id": "mx3jgbu6mjb3p",
+   "start": "2026-10-07T00:49:00.000Z",
+   "end": "2026-10-07T15:05:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "trl": "DGL69418",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ],
+   "nt": {
+    "txt": "Pęknięta felga płacone 777,77",
+    "d10": true
+   }
+  },
+  {
+   "id": "mx3jgbu6o5hfs",
+   "start": "2026-10-09T02:26:00.000Z",
+   "end": "2026-10-09T14:01:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL73705",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ],
+   "nt": {
+    "txt": "Akcja ze Zdzichem"
+   }
+  },
+  {
+   "id": "mx3jgbu66sxn1",
+   "start": "2026-10-11T20:48:00.000Z",
+   "end": "2026-10-12T03:41:00.000Z",
+   "sp": "Gorzyczki",
+   "veh": "DGL82836",
+   "trl": "DGL73044",
+   "ep": "Gorzyczki",
+   "unl": [
+    "Wrocław 3"
+   ]
+  },
+  {
+   "id": "mx3jgbu6r8zj3",
+   "start": "2026-11-01T20:06:00.000Z",
+   "end": "2026-11-02T03:39:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL71865",
+   "trl": "DGL81648",
+   "ep": "Gliwice",
+   "unl": [
+    "Temu"
+   ]
+  },
+  {
+   "id": "mx3jgbu6hvovw",
+   "start": "2026-11-04T01:35:00.000Z",
+   "end": "2026-11-04T15:53:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL76578",
+   "trl": "DGL58436",
+   "ep": "Gliwice",
+   "unl": [
+    "Bruner"
+   ],
+   "nt": {
+    "txt": "Tankowanie E100",
+    "d10": true
+   }
+  },
+  {
+   "id": "mx3jgbu6yh0da",
+   "start": "2026-11-05T20:26:00.000Z",
+   "end": "2026-11-06T10:20:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL76578",
+   "trl": "DGL58436",
+   "ep": "Gliwice",
+   "unl": [
+    "TEMU"
+   ],
+   "nt": {
+    "txt": "Stałem od 1 do 8 pod rampa"
+   }
+  },
+  {
+   "id": "mx3jgbu6jycwr",
+   "start": "2026-11-08T09:42:00.000Z",
+   "end": "2026-11-08T16:10:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL76578",
+   "trl": "DGL58436",
+   "ep": "Gliwice",
+   "unl": [
+    "Wro2"
+   ]
+  },
+  {
+   "id": "mx3jgbu6ym3xs",
+   "start": "2026-11-12T01:43:00.000Z",
+   "end": "2026-11-12T15:22:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "trl": "DGL69418",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ],
+   "nt": {
+    "d10": true
+   }
+  },
+  {
+   "id": "mx3jgbu6pjbe9",
+   "start": "2026-11-14T01:46:00.000Z",
+   "end": "2026-11-14T14:48:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL70141",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ],
+   "nt": {
+    "d10": true
+   }
+  },
+  {
+   "id": "mx3jgbu6la25d",
+   "start": "2026-11-16T07:24:00.000Z",
+   "end": "2026-11-16T16:36:00.000Z",
+   "sp": "Gorzyczki",
+   "veh": "DGL56040",
+   "trl": "DGL49841",
+   "ep": "Gorzyczki",
+   "unl": [
+    "Hagen"
+   ],
+   "nt": {
+    "txt": "Jazda 4:01 i ok 4"
+   }
+  },
+  {
+   "id": "mx3jgbu67sxbf",
+   "start": "2026-11-17T07:02:00.000Z",
+   "end": "2026-11-17T16:04:00.000Z",
+   "sp": "Gorzyczki",
+   "veh": "DGL56040",
+   "ep": "Gorzyczki",
+   "unl": [
+    "Hagen"
+   ],
+   "nt": {
+    "txt": "4:25 I 3"
+   }
+  },
+  {
+   "id": "mx3jgbu6xcbew",
+   "start": "2026-11-18T07:13:00.000Z",
+   "end": "2026-11-18T17:06:00.000Z",
+   "sp": "Gorzyczki",
+   "veh": "DGL56040",
+   "ep": "Gorzyczki",
+   "unl": [
+    "Hagen"
+   ]
+  },
+  {
+   "id": "mx3jgbu6k41wo",
+   "start": "2026-11-19T07:03:00.000Z",
+   "end": "2026-11-19T15:33:00.000Z",
+   "sp": "Gorzyczki",
+   "veh": "DGL56040",
+   "ep": "Gorzyczki",
+   "unl": [
+    "Hagen"
+   ],
+   "nt": {
+    "txt": "BRAK WPISU KRAJU"
+   }
+  },
+  {
+   "id": "mx3jgbu6h8j9t",
+   "start": "2026-11-20T06:22:00.000Z",
+   "end": "2026-11-20T15:01:00.000Z",
+   "sp": "Gorzyczki",
+   "veh": "DGL56040",
+   "trl": "DGL49841",
+   "ep": "Gorzyczki",
+   "unl": [
+    "Hagen"
+   ]
+  },
+  {
+   "id": "mx3jgbu6f8j1b",
+   "start": "2026-11-21T06:50:00.000Z",
+   "end": "2026-11-21T17:20:00.000Z",
+   "sp": "Gorzyczki",
+   "veh": "DGL56040",
+   "trl": "DGL49841",
+   "ep": "Gorzyczki",
+   "unl": [
+    "Hagen"
+   ],
+   "nt": {
+    "txt": "Karol"
+   }
+  },
+  {
+   "id": "mx3jgbu645xac",
+   "start": "2026-11-22T22:03:00.000Z",
+   "end": "2026-11-23T06:10:00.000Z",
+   "sp": "Gorzyczki",
+   "veh": "DGL56040",
+   "trl": "DGL49841",
+   "ep": "Gorzyczki",
+   "unl": [
+    "Wroclaw"
+   ]
+  },
+  {
+   "id": "mx3jgbu6cvvvw",
+   "start": "2026-11-24T02:01:00.000Z",
+   "end": "2026-11-24T16:36:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL76144",
+   "trl": "DGL69418",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ]
+  },
+  {
+   "id": "mx3jgbu6b5xqt",
+   "start": "2026-11-26T01:55:00.000Z",
+   "end": "2026-11-26T16:31:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL76144",
+   "trl": "DGL69418",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ],
+   "nt": {
+    "d10": true
+   }
+  },
+  {
+   "id": "mx3jgbu646y1a",
+   "start": "2026-11-28T02:00:00.000Z",
+   "end": "2026-11-28T14:29:00.000Z",
+   "sp": "Gliwice",
+   "veh": "DGL76144",
+   "trl": "DHL69815",
+   "ep": "Gliwice",
+   "unl": [
+    "Enz"
+   ],
+   "nt": {
+    "txt": "Auto w Gorzyczkach wracam osobowym zdzicha"
+   }
+  }
+ ],
+ "open": "2026-12-01T07:01:42.348Z",
+ "cur": {
+  "sp": "Gorzyczki",
+  "veh": "DGL76144",
+  "trl": "DHL69815",
+  "unl": [
+   ""
+  ]
+ },
+ "comp": {},
+ "wk": {},
+ "lists": {
+  "veh": [
+   "DGL70141",
+   "DGL73703",
+   "DGL82835",
+   "DGL70703",
+   "DGL75624",
+   "DGL67531",
+   "DGL76578",
+   "DGL73705",
+   "DGL82836",
+   "DGL71865",
+   "DGL56040",
+   "DGL76144"
+  ],
+  "trl": [
+   "DGL75320",
+   "DGL81649",
+   "DGL69418",
+   "DGL81648",
+   "DGL73044",
+   "DGL58436",
+   "DGL49841",
+   "DHL69815"
+  ],
+  "plc": [
+   "Gliwice",
+   "Enz",
+   "Gorzyczki",
+   "Alhaming",
+   "WRO2",
+   "Wiedeń 11",
+   "Wien 4",
+   "Wien 3",
+   "Wiedeń 10",
+   "Wrocław 3",
+   "Temu",
+   "Bruner",
+   "Hagen",
+   "Wroclaw"
+  ],
+  "chk": [
+   "Szyby zamknięte",
+   "Dach zamknięty",
+   "Ręczny zaciągnięty",
+   "Bieg neutral",
+   "Śmieci zabrane",
+   "Myto ustawione",
+   "Karta tachograf",
+   "Kluczyk odłożony"
+  ]
+ },
+ "checks": [],
+ "leaves": []
+}
