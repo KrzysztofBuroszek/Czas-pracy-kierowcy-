@@ -371,6 +371,7 @@ function updateCrewBox(){
   if(sv&&ev)longDay=(new Date(ev)-new Date(sv))/H>15&&$('edBrk').value!=='1';
   $('edCrewBox').style.display=longDay?'block':'none';
 }
+function updatePz(){$('edPzBox').style.display=$('edBrk').value==='1'?'block':'none'}
 function openEditor(id){
   edId=id;ovOk=false;
   const e=id?data.entries.find(x=>x.id===id):null;
@@ -380,6 +381,9 @@ function openEditor(id){
   $('edEnd').value=e?toInput(e.end):toInput(now.toISOString());
   $('edCrew').value=e&&e.crew?e.crew:'';
   $('edBrk').value=e&&e.brk?'1':'';
+  $('edBs').value=e&&e.bs?toInput(e.bs):'';
+  $('edBe').value=e&&e.be?toInput(e.be):'';
+  updatePz();
   $('edNt').style.display=e?'block':'none';
   fillSel($('edSp'),'plc',e?e.sp||'':'');
   fillSel($('edVeh'),'veh',e?e.veh||'':lastUsed('veh'));
@@ -397,7 +401,7 @@ function closeEd(){$('ed').classList.remove('show');edId=null}
 ['edStart','edEnd'].forEach(id=>{
   ['input','change'].forEach(ev=>$(id).addEventListener(ev,()=>{ovOk=false;$('edSave').textContent='Zapisz';msg('','');updateCrewBox()}));
 });
-$('edBrk').addEventListener('change',updateCrewBox);
+$('edBrk').addEventListener('change',()=>{updateCrewBox();updatePz()});
 $('edNt').onclick=()=>{if(edId)openNotes(edId)};
 $('btnAdd').onclick=()=>openEditor(null);
 $('edCancel').onclick=closeEd;
@@ -416,9 +420,15 @@ $('edSave').onclick=()=>{
     $('edSave').textContent='Zapisz mimo to';
     return;
   }
+  let bs,be;
+  if($('edBrk').value==='1'&&($('edBs').value||$('edBe').value)){
+    if(!$('edBs').value||!$('edBe').value){msg('Podaj początek i koniec pauzy albo zostaw oba puste.','err');return}
+    bs=fromInput($('edBs').value);be=fromInput($('edBe').value);
+    if(new Date(be)<=new Date(bs)||new Date(bs)<new Date(s)||new Date(be)>new Date(e)){msg('Pauza musi mieścić się w dniówce, a jej koniec być po początku.','err');return}
+  }
   const nv=(v)=>(v&&v!=='__new')?v:undefined;
   const unl=[nv($('edU1').value),nv($('edU2').value)].filter(Boolean);
-  const fl={sp:nv($('edSp').value),veh:nv($('edVeh').value),trl:nv($('edTrl').value),unl:unl.length?unl:undefined,ep:nv($('edEp').value),brk:$('edBrk').value==='1'?true:undefined};
+  const fl={sp:nv($('edSp').value),veh:nv($('edVeh').value),trl:nv($('edTrl').value),unl:unl.length?unl:undefined,ep:nv($('edEp').value),brk:$('edBrk').value==='1'?true:undefined,bs:bs,be:be};
   if(edId){const x=data.entries.find(y=>y.id===edId);x.start=s;x.end=e;x.crew=crew;Object.assign(x,fl)}
   else data.entries.push(Object.assign({id:uid(),start:s,end:e,crew:crew},fl));
   save();closeEd();renderAll();
@@ -488,6 +498,7 @@ $('fileImp').onchange=async()=>{
       const ex=have.get(key);
       if(!ex.crew&&crew)ex.crew=crew;
       if(!ex.brk&&e.brk===true)ex.brk=true;
+      if(!ex.bs&&e.bs&&e.be&&!isNaN(new Date(e.bs))&&!isNaN(new Date(e.be))){ex.bs=new Date(e.bs).toISOString();ex.be=new Date(e.be).toISOString()}
       if(!ex.nt){const nn=cn(e.nt);if(nn)ex.nt=nn}
       ['sp','veh','trl','ep'].forEach(f=>{if(!ex[f]&&cs(e[f]))ex[f]=cs(e[f])});
       if(!(ex.unl&&ex.unl.length)){const u=cu(e.unl);if(u.length)ex.unl=u}
@@ -497,6 +508,7 @@ $('fileImp').onchange=async()=>{
     ['sp','veh','trl','ep'].forEach(f=>{if(cs(e[f]))ne[f]=cs(e[f])});
     const u=cu(e.unl);if(u.length)ne.unl=u;
     if(e.brk===true)ne.brk=true;
+    if(e.brk===true&&e.bs&&e.be&&!isNaN(new Date(e.bs))&&!isNaN(new Date(e.be))){ne.bs=new Date(e.bs).toISOString();ne.be=new Date(e.be).toISOString()}
     const nn=cn(e.nt);if(nn)ne.nt=nn;
     have.set(key,ne);
     data.entries.push(ne);

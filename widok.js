@@ -7,7 +7,7 @@ function renderView(){
   if(!wvMon)wvMon=wvMonday(new Date());
   const mon=new Date(wvMon),end=new Date(mon);end.setDate(end.getDate()+7);
   const WD=['nd','pn','wt','śr','cz','pt','so'],MN=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
-  const L=data.entries.map(e=>({id:e.id,s:new Date(e.start).getTime(),e:new Date(e.end).getTime()}));
+  const L=data.entries.map(e=>({id:e.id,s:new Date(e.start).getTime(),e:new Date(e.end).getTime(),brk:!!e.brk,bs:e.bs?new Date(e.bs).getTime():0,be:e.be?new Date(e.be).getTime():0}));
   if(data.open)L.push({id:null,s:new Date(data.open).getTime(),e:Date.now()});
   L.sort((a,b)=>a.s-b.s);
   const last=new Date(end);last.setDate(last.getDate()-1);
@@ -23,7 +23,7 @@ function renderView(){
   const ax=el('div','wvax');ax.appendChild(el('div'));
   const ah=el('div');['0','6','12','18','24'].forEach(t=>ah.appendChild(el('span',null,t)));
   ax.appendChild(ah);ax.appendChild(el('div'));box.appendChild(ax);
-  let tot=0;
+  let tot=0,brkUnknown=false;
   for(let i=0;i<7;i++){
     const d0=new Date(mon);d0.setDate(d0.getDate()+i);d0.setHours(0,0,0,0);
     const d1=new Date(d0);d1.setDate(d1.getDate()+1);
@@ -40,9 +40,20 @@ function renderView(){
       const a=Math.max(e.s,a0),b=Math.min(e.e,a1);
       if(b>a){
         t+=b-a;if(!hit&&e.id)hit=e.id;
-        const h=(e.e-e.s)/H,s=el('div','wvseg'+(h>15?' x':h>13?' l':''));
+        const pz=(e.bs&&e.be&&e.be>e.bs)?(e.be-e.bs):(e.brk?9*H:0);
+        const h=((e.e-e.s)-pz)/H,s=el('div','wvseg'+(h>15?' x':h>13?' l':'')+((e.brk&&!(e.bs&&e.be))?' pb':''));
         s.style.left=((a-a0)/(a1-a0)*100)+'%';s.style.width=((b-a)/(a1-a0)*100)+'%';
         trk.appendChild(s);
+        if(e.bs&&e.be&&e.be>e.bs){
+          const p0=Math.max(e.bs,a0),p1=Math.min(e.be,a1);
+          if(p1>p0){
+            t-=p1-p0;
+            const q=el('div','wvseg pz');
+            q.style.left=((p0-a0)/(a1-a0)*100)+'%';q.style.width=((p1-p0)/(a1-a0)*100)+'%';
+            trk.appendChild(q);
+          }
+        }
+        if(e.brk&&!(e.bs&&e.be))brkUnknown=true;
       }
     });
     tot+=t;
@@ -58,4 +69,5 @@ function renderView(){
     const b=el('div','box');b.appendChild(el('div','k',a[0]));b.appendChild(el('div','v',a[1]));sr.appendChild(b);
   });
   box.appendChild(sr);
+  box.appendChild(el('div','wvpt','Szary pasek w kratkę z ramką: pauza w środku dniówki (nie wlicza się do godzin).'+(brkUnknown?' Dniówki w kratkę mają pauzę 9 h bez podanych godzin, więc ich godziny zawierają pauzę. Uzupełnij je w edycji wpisu (Pauza od, Pauza do), a pauza pojawi się na osi.':'')));
 }

@@ -110,3 +110,5 @@ h1 .ver{color:var(--muted);font-weight:500;margin-left:6px}
 .wvseg.l{background:var(--warn)}.wvseg.x{background:var(--stop)}.wvseg.lv{background:#3b6fb0;top:0;bottom:0;border-radius:0}
 .wvhv{font-size:13px;font-weight:700;text-align:right}
 .wvsum{display:flex;gap:8px;margin:12px 0}.wvsum .box{flex:1;margin:0;padding:10px 12px}.wvsum .k{font-size:12px;color:var(--muted)}.wvsum .v{font-size:17px;font-weight:700;margin-top:2px}
+.wvseg.pb{background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.35) 0 4px,transparent 4px 8px)}
+.wvseg.pz{top:0;bottom:0;border-radius:0;background:#2a2a2d;background-image:repeating-linear-gradient(45deg,#555 0 2px,transparent 2px 6px);border-left:1px solid #777;border-right:1px solid #777}
