@@ -9,10 +9,10 @@
 <meta name='theme-color' content='#000000'>
 <link rel='apple-touch-icon' href='ikona.png'>
 <title>Czas Pracy C+E</title>
-<link rel='stylesheet' href='style.css?v=8'>
+<link rel='stylesheet' href='style.css?v=9'>
 </head>
 <body>
-<h1>Czas Pracy C+E <span class='ver' id='ver'>Beta 1.1</span></h1>
+<h1>Czas Pracy C+E <span class='ver' id='ver'>Beta 1.2</span></h1>
 <div class='tabs'><button id='tHome' class='on'>Start</button><button id='tHist'>Historia</button><button id='tView'>Widok</button><button id='tComp'>Rekompensaty</button><button id='tViol'>Przekroczenia</button><button id='tLists'>Listy</button></div>
 
 <div id='vHome'>
@@ -26,6 +26,7 @@
   <div class='box' id='dayBox' style='display:none'></div>
   <div id='impBox'></div>
   <div class='box' id='infoBox'></div>
+  <div class='note2' id='cloudSt'></div>
   <div class='note'>Narzędzie pomocnicze. Wyniki to obliczony odstęp na podstawie zapisanych okresów pracy, a nie potwierdzona zgodność z przepisami. Nie zastępuje tachografu ani formalnej ewidencji. Dane zapisują się tylko na tym urządzeniu.</div>
 </div>
 
@@ -73,6 +74,22 @@
     <div class='btns'><button class='gray' id='btnExp'>Eksport</button><button class='gray' id='btnImp'>Import</button></div>
     <input type='file' id='fileImp' accept='.json,application/json' style='display:none'>
     <div class='msg' id='bkMsg'></div>
+    <div class='box' style='margin:14px 0'>
+      <h3>Chmura (Firebase)</h3>
+      <div class='note2' id='clInfo'></div>
+      <div id='clLogin'>
+        <label for='clEmail'>E-mail</label><input type='email' id='clEmail' autocomplete='username' style='width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text)'>
+        <label for='clPass'>Hasło</label><input type='password' id='clPass' autocomplete='current-password' style='width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text)'>
+        <button class='add' id='clIn'>Zaloguj</button>
+      </div>
+      <div id='clLogged' style='display:none'>
+        <button class='add alt' id='clNow'>Synchronizuj teraz</button>
+        <button class='mini' id='clSnap'>Kopie dzienne w chmurze</button>
+        <button class='mini' id='clPush'>Wyślij dane z telefonu do chmury (zastąp)</button>
+        <button class='mini' id='clPull'>Pobierz dane z chmury (zastąp)</button>
+        <button class='delbtn' id='clOut'>Wyloguj</button>
+      </div>
+    </div>
     <button class='mini' id='btnRest'>Przywróć z kopii w telefonie</button>
     <button class='delbtn' id='btnReset'>Usuń wszystkie dane</button>
   </div>
@@ -186,14 +203,15 @@
   </div>
 </div>
 
-<script src='dane.js?v=8'></script>
-<script src='odpoczynki.js?v=8'></script>
-<script src='historia.js?v=8'></script>
-<script src='zabezpieczenie.js?v=8'></script>
-<script src='uwagi.js?v=8'></script>
-<script src='urlop.js?v=8'></script>
-<script src='kopia.js?v=8'></script>
-<script src='widok.js?v=8'></script>
-<script src='aplikacja.js?v=8'></script>
+<script src='dane.js?v=9'></script>
+<script src='odpoczynki.js?v=9'></script>
+<script src='historia.js?v=9'></script>
+<script src='zabezpieczenie.js?v=9'></script>
+<script src='uwagi.js?v=9'></script>
+<script src='urlop.js?v=9'></script>
+<script src='kopia.js?v=9'></script>
+<script src='widok.js?v=9'></script>
+<script src='chmura.js?v=9'></script>
+<script src='aplikacja.js?v=9'></script>
 </body>
 </html>
