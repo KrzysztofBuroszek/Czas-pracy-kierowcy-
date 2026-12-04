@@ -9,9 +9,9 @@ function entNet(e){
   }
   return{net:len,unk:!!e.brk};
 }
-function statPeriod(from,to){
-  const S={n:0,total:0,max:0,leaveDays:0,brkUnknown:0,open:false,sp:{},unl:{},veh:{},trl:{}};
-  const inc=(m,k)=>{k=k||'(brak)';m[k]=(m[k]||0)+1};
+function statPeriod(from,to,A){
+  const S={n:0,total:0,max:0,leaveDays:0,brkUnknown:0,open:false,exceed:0,dShort:0,wReg:0,wShort:0,sp:{},unl:{},veh:{},trl:{}};
+  const inc=(m,k)=>{k=k||'(brak)';const lk=k.toLowerCase(),ex=Object.keys(m).find(x=>x.toLowerCase()===lk)||k;m[ex]=(m[ex]||0)+1};
   entriesIn(from,to).forEach(e=>{
     const r=entNet(e);
     S.n++;S.total+=r.net;
@@ -27,6 +27,18 @@ function statPeriod(from,to){
   }
   const last=addDays(to,-1);
   S.leaveDays=(data.leaves||[]).reduce((a,l)=>a+lvDays(l,from,last),0);
+  if(A){
+    A.findings.forEach(f=>{
+      if(f.sev!=='exceed')return;
+      const t=+new Date(f.date);
+      if(t>=from&&t<to)S.exceed++;
+    });
+    A.gaps.forEach(g=>{
+      if(g.ongoing||g.s<from||g.s>=to)return;
+      if(g.des){if(g.k==='wr')S.wReg++;else if(g.k==='ws')S.wShort++}
+      else if(g.k==='ds')S.dShort++;
+    });
+  }
   return S;
 }
 function topList(m){

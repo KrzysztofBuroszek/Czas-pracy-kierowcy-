@@ -28,7 +28,7 @@ function renderHome(){
   $('btnStop').disabled=!w;
 
   renderDay();
-  renderImp(A,$('impBox'));renderRest(A,$('infoBox'));renderBadge(A);renderOver(A);
+  renderImp(A,$('impBox'));renderRest(A,$('infoBox'));renderBadge(A);renderOver(A);renderSum(A);
 }
 
 let openWeeks=null;
@@ -242,6 +242,8 @@ function show(v){
   curView=v;
   $('vOver').style.display=v==='over'?'block':'none';
   $('tOver').classList.toggle('on',v==='over');
+  $('vSum').style.display=v==='sum'?'block':'none';
+  $('tSum').classList.toggle('on',v==='sum');
   $('vHome').style.display=v==='home'?'block':'none';
   $('vHist').style.display=v==='hist'?'block':'none';
   $('vComp').style.display=v==='comp'?'block':'none';

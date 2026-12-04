@@ -5,7 +5,7 @@ function ipadApply(){
   if(on===isIpad())return;
   document.body.classList.toggle('ipad',on);
   if(on&&curView==='home')show('over');
-  if(!on&&curView==='over')show('home');
+  if(!on&&(curView==='over'||curView==='sum'))show('home');
   renderAll();
 }
 function ipadInit(){

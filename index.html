@@ -9,12 +9,12 @@
 <meta name='theme-color' content='#000000'>
 <link rel='apple-touch-icon' href='ikona.png'>
 <title>Czas Pracy C+E</title>
-<link rel='stylesheet' href='style.css?v=15'>
-<link rel='stylesheet' href='ipad.css?v=15'>
+<link rel='stylesheet' href='style.css?v=151'>
+<link rel='stylesheet' href='ipad.css?v=151'>
 </head>
 <body>
-<h1>Czas Pracy C+E <span class='ver' id='ver'>Beta 1.5</span></h1>
-<div class='tabs'><button id='tHome' class='on'>Start</button><button id='tOver'>Przegląd</button><button id='tHist'>Historia</button><button id='tView'>Widok</button><button id='tComp'>Odpoczynki</button><button id='tViol'>Przekroczenia<span class='bdg' id='bdgViol'></span></button><button id='tLists'>Listy</button><button id='tBak'>Kopia i chmura</button></div>
+<h1>Czas Pracy C+E <span class='ver' id='ver'>Beta 1.51</span></h1>
+<div class='tabs'><button id='tHome' class='on'>Start</button><button id='tOver'>Przegląd</button><button id='tSum'>Podsumowania</button><button id='tHist'>Historia</button><button id='tView'>Widok</button><button id='tComp'>Odpoczynki</button><button id='tViol'>Przekroczenia<span class='bdg' id='bdgViol'></span></button><button id='tLists'>Listy</button><button id='tBak'>Kopia i chmura</button></div>
 
 <div id='vHome'>
   <div class='status'><div class='big' id='stText'></div><div class='sub' id='stSub'></div></div>
@@ -32,6 +32,15 @@
     <div class='ovc'><div class='box' id='ovRest'></div></div>
     <div class='ovc'><div class='box' id='ovWeek'></div></div>
   </div>
+</div>
+
+<div id='vSum' style='display:none'>
+  <div class='sumhd'>
+    <h2 class='ovh'>Podsumowania</h2>
+    <div class='seg' id='psSeg'><button data-m='week'>Tydzień</button><button data-m='month'>Miesiąc</button><button data-m='year'>Rok</button></div>
+    <div class='wvnav'><button id='psPrev'>‹</button><button id='psToday'>Dziś</button><button id='psNext'>›</button></div>
+  </div>
+  <div id='psBody'></div>
 </div>
 
 <div id='vHist' style='display:none'>
@@ -213,18 +222,19 @@
   </div>
 </div>
 
-<script src='dane.js?v=15'></script>
-<script src='odpoczynki.js?v=15'></script>
-<script src='historia.js?v=15'></script>
-<script src='zabezpieczenie.js?v=15'></script>
-<script src='uwagi.js?v=15'></script>
-<script src='urlop.js?v=15'></script>
-<script src='kopia.js?v=15'></script>
-<script src='widok.js?v=15'></script>
-<script src='statystyki.js?v=15'></script>
-<script src='przeglad.js?v=15'></script>
-<script src='ipad.js?v=15'></script>
-<script src='chmura.js?v=15'></script>
-<script src='aplikacja.js?v=15'></script>
+<script src='dane.js?v=151'></script>
+<script src='odpoczynki.js?v=151'></script>
+<script src='historia.js?v=151'></script>
+<script src='zabezpieczenie.js?v=151'></script>
+<script src='uwagi.js?v=151'></script>
+<script src='urlop.js?v=151'></script>
+<script src='kopia.js?v=151'></script>
+<script src='widok.js?v=151'></script>
+<script src='statystyki.js?v=151'></script>
+<script src='przeglad.js?v=151'></script>
+<script src='ipad.js?v=151'></script>
+<script src='podsumowania.js?v=151'></script>
+<script src='chmura.js?v=151'></script>
+<script src='aplikacja.js?v=151'></script>
 </body>
 </html>
