@@ -36,3 +36,24 @@ body.ipad .psrk{display:grid;grid-template-columns:minmax(120px,1.2fr) 2fr 44px;
 body.ipad .psb{height:10px;background:var(--line);border-radius:5px;overflow:hidden;display:block}
 body.ipad .psb i{display:block;height:100%;background:var(--start);border-radius:5px}
 body.ipad .psc{text-align:right;font-weight:700}
+body.ipad:has(#ed.show){padding-right:540px}
+body.ipad #ed{background:transparent;pointer-events:none;padding:0;align-items:stretch;justify-content:flex-end;overflow:hidden}
+body.ipad #ed .dialog{pointer-events:auto;margin:0;width:512px;max-width:512px;max-height:none;height:100%;border-radius:0;border-left:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 22px) 24px 24px;box-shadow:-10px 0 28px rgba(0,0,0,.45);overflow:auto}
+body.ipad .hrow.sel{background:#2a2a2d;box-shadow:inset 4px 0 0 var(--start)}
+body.ipad #viewBox{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:28px;align-content:start}
+body.ipad #viewBox>.wvh,body.ipad #viewBox>.wvpt{grid-column:1/-1}
+body.ipad #viewBox>.wvax,body.ipad #viewBox>.wvrow{grid-column:1}
+body.ipad #viewBox>.wvsum{grid-column:2;grid-row:3/span 8;flex-direction:column;align-self:start;margin:0}
+body.ipad .wvax{grid-template-columns:84px 1fr 96px;font-size:15px}
+body.ipad .wvrow{grid-template-columns:84px 1fr 96px;margin:10px 0}
+body.ipad .wvtrk{height:60px;border-radius:12px}
+body.ipad .wvdl{font-size:17px}
+body.ipad .wvdl b{font-size:20px}
+body.ipad .wvhv{font-size:21px}
+body.ipad .wvh b{font-size:26px}
+body.ipad .wvsum .v{font-size:28px}
+body.ipad:has(#ed.show) #viewBox{grid-template-columns:minmax(0,1fr)}
+body.ipad:has(#ed.show) #viewBox>.wvsum{grid-column:1;grid-row:auto;flex-direction:row}
+body.ipad:has(#ed.show) #ovGrid{grid-template-columns:1fr}
+body.ipad:has(#ed.show) .pskpi{grid-template-columns:repeat(2,1fr)}
+body.ipad:has(#ed.show) .psgrid{grid-template-columns:1fr}

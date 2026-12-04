@@ -75,6 +75,7 @@ function renderHist(){
       }
       list.forEach(e=>{
         const r=el('div','hrow');
+        r.dataset.id=e.id;if(e.id===edId)r.classList.add('sel');
         r.appendChild(el('div','l1',fmtDay(e.start)+'  '+fmtTime(e.start)+' → '+(sameDay(e.start,e.end)?'':fmtDay(e.end)+' ')+fmtTime(e.end)));
         r.appendChild(el('div','l2',dur(new Date(e.end)-new Date(e.start))+(e.crew==='double'?' · załoga dwuosobowa':'')));
         const vt=[e.veh,e.trl?'+ '+e.trl:''].filter(Boolean).join(' ');
@@ -347,8 +348,10 @@ function openEditor(id){
   $('edSave').textContent='Zapisz';
   $('edDel').style.display=e?'block':'none';
   $('ed').classList.add('show');
+  markSel();
 }
-function closeEd(){$('ed').classList.remove('show');edId=null}
+function markSel(){document.querySelectorAll('#histList .hrow[data-id]').forEach(r=>r.classList.toggle('sel',r.dataset.id===edId))}
+function closeEd(){$('ed').classList.remove('show');edId=null;markSel()}
 ['edStart','edEnd'].forEach(id=>{
   ['input','change'].forEach(ev=>$(id).addEventListener(ev,()=>{ovOk=false;$('edSave').textContent='Zapisz';msg('','');updateCrewBox()}));
 });
