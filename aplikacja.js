@@ -28,7 +28,7 @@ function renderHome(){
   $('btnStop').disabled=!w;
 
   renderDay();
-  renderImp(A);renderRest(A);renderBadge(A);
+  renderImp(A,$('impBox'));renderRest(A,$('infoBox'));renderBadge(A);renderOver(A);
 }
 
 let openWeeks=null;
@@ -237,7 +237,11 @@ function renderLists(){
 }
 function renderAll(){renderHome();renderHist();renderComp();renderLists();renderSearch();renderChk();renderViol();renderNtBtn();renderLeaves();renderBak();renderView()}
 
+let curView='home';
 function show(v){
+  curView=v;
+  $('vOver').style.display=v==='over'?'block':'none';
+  $('tOver').classList.toggle('on',v==='over');
   $('vHome').style.display=v==='home'?'block':'none';
   $('vHist').style.display=v==='hist'?'block':'none';
   $('vComp').style.display=v==='comp'?'block':'none';
@@ -252,6 +256,7 @@ function show(v){
   $('tComp').classList.toggle('on',v==='comp');
 }
 $('tHome').onclick=()=>show('home');
+$('tOver').onclick=()=>show('over');
 $('tHist').onclick=()=>show('hist');
 $('tComp').onclick=()=>show('comp');
 $('tLists').onclick=()=>show('lists');
@@ -482,3 +487,4 @@ $('fileImp').onchange=async()=>{
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderAll()});
 setInterval(renderHome,60000);
 renderAll();
+ipadInit();

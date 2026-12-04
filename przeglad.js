@@ -1,6 +1,6 @@
-function renderImp(A){
+function renderImp(A,ib){
   const now=Date.now();
-  const ib=$('impBox');ib.textContent='';
+  ib.textContent='';
   const items=A.findings.filter(f=>f.sev!=='exceed'&&plus56(f.date)>now&&!old57(f.date)).sort((a,b)=>b.date-a.date);
   if(items.length||A.live.length){
     const b=el('div','box');
@@ -32,10 +32,10 @@ function renderBadge(A){
   b.className='bdg'+(bad?'':' warn');
 }
 
-function renderRest(A){
+function renderRest(A,inf){
   const now=Date.now(),w=!!data.open;
   const tm=ms=>fm(ms)+(ms>now?' (za '+dur(ms-now)+')':' (minął)');
-  const inf=$('infoBox');inf.textContent='';
+  inf.textContent='';
   inf.appendChild(el('h3',null,'Odpoczynek'));
   const addRow=(k,lines)=>{const r=el('div','kv');r.appendChild(el('div','k',k));lines.forEach(t=>r.appendChild(el('div','v2',t)));inf.appendChild(r)};
   const left=3-A.cnt;
@@ -70,4 +70,20 @@ function renderRest(A){
   const pend=A.comps.filter(c=>c.status==='open'||c.status==='maybe');
   addRow('Rekompensaty',[pend.length?pend.length+' do odebrania, najbliższy termin '+fmtDate(new Date(Math.min.apply(null,pend.map(c=>c.deadline))-1))+', łącznie '+dur(pend.reduce((s,c)=>s+c.c,0)*H):'Brak do odebrania']);
   inf.appendChild(el('div','note2','Liczone od ostatniego uznanego odpoczynku tygodniowego. Odpoczynek tygodniowy wybiera aplikacja (najdłuższy w oknie 6 × 24 h), w Historii możesz to zmienić.'));
+}
+
+function renderCurViol(A,box){
+  box.textContent='';
+  const now=Date.now();
+  const cur=A.findings.filter(f=>f.sev==='exceed'&&plus56(f.date)>now&&!old57(f.date)).sort((a,b)=>b.date-a.date);
+  const b=el('div','box');
+  b.appendChild(el('h3',null,'Aktualne przekroczenia'));
+  if(!cur.length)b.appendChild(el('div','l3','Brak aktualnych przekroczeń'));
+  cur.forEach(f=>{
+    const d=el('div','imp exceed');
+    d.appendChild(el('b',null,f.text));
+    d.appendChild(el('small',null,'Zdarzenie: '+fmtDate(f.date)+' · wygasa: '+fmtDate(plus56(f.date))));
+    b.appendChild(d);
+  });
+  box.appendChild(b);
 }

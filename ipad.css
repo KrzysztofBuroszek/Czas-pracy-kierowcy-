@@ -1,0 +1,20 @@
+#tOver,#tBak{display:none}
+body.ipad::before{content:'';position:fixed;left:0;top:0;bottom:0;width:240px;background:#0b0b0c;border-right:1px solid var(--line);z-index:0}
+body.ipad{max-width:none;margin:0;padding:calc(env(safe-area-inset-top) + 20px) 28px 28px 268px;font-size:18px}
+body.ipad h1{position:fixed;z-index:1;left:0;top:0;width:240px;margin:0;padding:calc(env(safe-area-inset-top) + 24px) 20px 10px;font-size:24px}
+body.ipad h1 .ver{display:block;margin:4px 0 0;font-size:14px}
+body.ipad .tabs{position:fixed;z-index:1;left:0;top:calc(env(safe-area-inset-top) + 100px);bottom:0;width:240px;margin:0;padding:0 12px 16px;flex-direction:column;flex-wrap:nowrap;gap:4px;overflow:auto;align-content:flex-start}
+body.ipad .tabs button{flex:none;width:100%;text-align:left;padding:14px 16px;font-size:18px}
+body.ipad #tHome{display:none}
+body.ipad #tOver,body.ipad #tBak{display:block}
+body.ipad .bdg{margin-left:10px;font-size:13px;line-height:18px}
+body.ipad .ovh{margin:2px 0 16px;font-size:30px}
+body.ipad #ovGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;align-items:start}
+body.ipad #ovGrid .box{margin:0 0 16px}
+body.ipad .ovsum{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:6px 0 10px}
+body.ipad .ovcell .k{color:var(--muted);font-size:15px}
+body.ipad .ovcell .v{font-weight:700;font-size:20px;margin-top:2px}
+body.ipad .ovday{padding:12px 0}
+body.ipad .ovdt{display:flex;justify-content:space-between;gap:10px}
+body.ipad .ovh1{font-weight:700;font-size:19px}
+body.ipad #vOver .l3{font-size:15px}
