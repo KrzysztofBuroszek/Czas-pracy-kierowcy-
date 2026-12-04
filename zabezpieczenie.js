@@ -1,8 +1,6 @@
 let ckOpen=false;
 const ckSel=new Set();
 function renderChk(){
-  const last=data.checks.slice().sort((a,b)=>new Date(b.at)-new Date(a.at))[0];
-  $('chkLast').textContent=last?('Ostatnia kontrola: '+fmtDT(last.at)+((last.miss&&last.miss.length)?' (nie odhaczono: '+last.miss.length+')':' (wszystko odhaczone)')):'Brak zapisanych kontroli zabezpieczenia';
   if(!ckOpen)return;
   const items=data.lists.chk;
   [...ckSel].forEach(x=>{if(!items.includes(x))ckSel.delete(x)});

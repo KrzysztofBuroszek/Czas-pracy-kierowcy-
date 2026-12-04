@@ -56,8 +56,8 @@ function bakRestore(kind){
   bk('Przywrócono kopię z '+fmtDT(s.at)+'.','');
 }
 function renderBak(){
-  const box=$('bakBox');
-  box.textContent='';
+  const box=$('bakBox'),box2=$('bakBox2');
+  box.textContent='';box2.textContent='';
   const ks=bakList();
   let exp=null;
   try{exp=localStorage.getItem(EXP)}catch(e){}
@@ -77,7 +77,7 @@ function renderBak(){
     const d=el('div','imp check');
     d.appendChild(el('b',null,exp?'Ostatni eksport do pliku: '+fmtDate(new Date(exp)):'Nie zrobiono jeszcze eksportu do pliku'));
     d.appendChild(el('small',null,'Zrób eksport w Historii (przycisk Kopia), żeby mieć kopię poza telefonem'));
-    box.appendChild(d);
+    box2.appendChild(d);
   }
 }
 $('btnRest').onclick=openBak;

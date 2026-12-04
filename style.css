@@ -169,3 +169,11 @@ body{max-width:1000px}
 .wvax{font-size:14px}
 .hrow .l1{font-size:20px}
 }
+.bdg{display:inline-block;min-width:18px;padding:1px 6px;border-radius:9px;background:var(--stop);color:#fff;font-size:12px;font-weight:700;line-height:16px;margin-left:4px;vertical-align:middle}
+.bdg.warn{background:var(--warn);color:#000}
+.bdg:empty{display:none}
+@media (max-width:699px){
+.status{padding:12px 16px}
+.status .big{font-size:22px}
+.status .sub{font-size:15px;margin-top:2px}
+}
