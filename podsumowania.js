@@ -5,7 +5,7 @@ function psRange(){
   const d=new Date(psRef),y=d.getFullYear(),m=d.getMonth();
   if(psMode==='week'){
     const from=wkStart(psRef),to=addDays(from,7),b=new Date(addDays(from,6));
-    return{from:from,to:to,label:fmtShort(new Date(from))+' – '+fmtShort(b)+' '+b.getFullYear()};
+    return{from:from,to:to,label:fmtShortN(new Date(from))+' – '+fmtShortN(b)+' '+b.getFullYear()};
   }
   if(psMode==='month')return{from:new Date(y,m,1).getTime(),to:new Date(y,m+1,1).getTime(),label:psCap(PS_MN[m])+' '+y};
   return{from:new Date(y,0,1).getTime(),to:new Date(y+1,0,1).getTime(),label:String(y)};

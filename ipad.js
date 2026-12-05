@@ -17,7 +17,12 @@ function ipadInit(){
     renderAll();
   }
 }
-$('tBak').onclick=()=>$('btnBk').click();
+$('tBak').onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));
+  $('tBak').classList.add('on');
+  $('btnBk').click();
+};
+$('bksClose').addEventListener('click',()=>{if(isIpad())show(curView)});
 
 function renderWeekCard(box){
   box.textContent='';

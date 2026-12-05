@@ -57,3 +57,10 @@ body.ipad:has(#ed.show) #viewBox>.wvsum{grid-column:1;grid-row:auto;flex-directi
 body.ipad:has(#ed.show) #ovGrid{grid-template-columns:1fr}
 body.ipad:has(#ed.show) .pskpi{grid-template-columns:repeat(2,1fr)}
 body.ipad:has(#ed.show) .psgrid{grid-template-columns:1fr}
+body.ipad .cols2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+body.ipad .cols2 .box{margin:0 0 16px}
+body.ipad #listsBox{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;align-items:start}
+body.ipad .sheet{left:240px;padding-left:28px;padding-right:28px}
+body.ipad .sheet>*{max-width:900px}
+body.ipad:has(#ed.show) .cols2{grid-template-columns:1fr}
+body.ipad:has(#ed.show) #listsBox{grid-template-columns:1fr}

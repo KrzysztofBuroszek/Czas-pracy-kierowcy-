@@ -17,8 +17,9 @@ if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist()
 function fmtDT(iso){return new Date(iso).toLocaleString('pl-PL',{weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}
 function fm(ms){return fmtDT(new Date(ms).toISOString())}
 function fmtTime(iso){return new Date(iso).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})}
-function fmtDay(iso){return new Date(iso).toLocaleDateString('pl-PL',{weekday:'short',day:'numeric',month:'numeric'})}
-function fmtShort(d){return d.toLocaleDateString('pl-PL',{day:'numeric',month:'short'})}
+function fmtDay(iso){const x=new Date(iso),o={weekday:'short',day:'numeric',month:'numeric'};if(x.getFullYear()!==new Date().getFullYear())o.year='numeric';return x.toLocaleDateString('pl-PL',o)}
+function fmtShort(d){const o={day:'numeric',month:'short'};if(d.getFullYear()!==new Date().getFullYear())o.year='numeric';return d.toLocaleDateString('pl-PL',o)}
+function fmtShortN(d){return d.toLocaleDateString('pl-PL',{day:'numeric',month:'short'})}
 function fmtDate(d){return d.toLocaleDateString('pl-PL')}
 function old57(d){return new Date(d).getTime()<Date.now()-57*864e5}
 function plus56(d){const x=new Date(d);x.setDate(x.getDate()+56);return x}

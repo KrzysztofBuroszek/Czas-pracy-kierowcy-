@@ -241,6 +241,7 @@ function renderAll(){renderHome();renderHist();renderComp();renderLists();render
 let curView='home';
 function show(v){
   curView=v;
+  if(isIpad()){document.querySelectorAll('.sheet.show').forEach(s=>s.classList.remove('show'));$('tBak').classList.remove('on')}
   $('vOver').style.display=v==='over'?'block':'none';
   $('tOver').classList.toggle('on',v==='over');
   $('vSum').style.display=v==='sum'?'block':'none';

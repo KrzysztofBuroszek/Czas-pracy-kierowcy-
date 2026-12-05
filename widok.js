@@ -12,7 +12,8 @@ function renderView(){
   L.sort((a,b)=>a.s-b.s);
   const last=new Date(end);last.setDate(last.getDate()-1);
   const hd=el('div','wvh');
-  hd.appendChild(el('b',null,'Tydzień '+mon.getDate()+(mon.getMonth()!==last.getMonth()?' '+MN[mon.getMonth()]:'')+' – '+last.getDate()+' '+MN[last.getMonth()]));
+  const cy=new Date().getFullYear();
+  hd.appendChild(el('b',null,'Tydzień '+mon.getDate()+(mon.getMonth()!==last.getMonth()?' '+MN[mon.getMonth()]:'')+(mon.getFullYear()!==last.getFullYear()?' '+mon.getFullYear():'')+' – '+last.getDate()+' '+MN[last.getMonth()]+(last.getFullYear()!==cy||mon.getFullYear()!==cy?' '+last.getFullYear():'')));
   const nav=el('div','wvnav');
   const bp=el('button',null,'‹'),bt=el('button',null,'Dziś'),bn=el('button',null,'›');
   bp.onclick=()=>{wvMon.setDate(wvMon.getDate()-7);renderView()};
