@@ -21,7 +21,7 @@ function renderHome(){
   const A=analyze(),now=Date.now(),w=!!data.open;
   $('stText').textContent=w?'Praca':'Poza pracą';
   let sub='Brak zapisanych okresów';
-  if(w)sub='Od '+fmtDT(data.open)+' (trwa '+dur(now-new Date(data.open))+')';
+  if(w){sub='Od '+fmtDT(data.open)+' (trwa '+dur(now-new Date(data.open))+')';if(now-new Date(data.open)>24*H)sub+=' · za długo, popraw start w Historii'}
   else if(A.lastEnd!==null)sub='Odpoczynek trwa '+dur(now-A.lastEnd)+' (od '+fm(A.lastEnd)+')';
   $('stSub').textContent=sub;
   $('btnStart').disabled=w;
@@ -68,9 +68,9 @@ function renderHist(){
     if(isOpen){
       if(data.open&&weekStart(data.open).getTime()===k){
         const r=el('div','hrow');
-        r.style.cursor='default';
         r.appendChild(el('div','l1',fmtDay(data.open)+'  '+fmtTime(data.open)+' → trwa'));
-        r.appendChild(el('div','l2','Praca w toku'));
+        r.appendChild(el('div','l2','Praca w toku · dotknij, aby zmienić start lub usunąć'));
+        r.onclick=openOpenEd;
         card.appendChild(r);
       }
       list.forEach(e=>{
@@ -314,6 +314,27 @@ $('btnStop').onclick=()=>ask('Zakończyć pracę teraz?',()=>{
   save();renderAll();
   const after=()=>{if(!ent.brk&&new Date(ent.end)-new Date(ent.start)>15*H)askCrew(ent.id)};
   pick('Miejsce zakończenia','plc','',v=>{if(v){ent.ep=v;save();renderAll()}after()},after);
+});
+
+function openOpenEd(){
+  if(!data.open)return;
+  $('osStart').value=toInput(data.open);
+  $('osMsg').textContent='';
+  $('os').classList.add('show');
+}
+$('osCancel').onclick=()=>$('os').classList.remove('show');
+$('osSave').onclick=()=>{
+  const v=$('osStart').value,t=v?new Date(v).getTime():NaN;
+  if(isNaN(t)){$('osMsg').textContent='Podaj datę i godzinę startu';$('osMsg').className='msg err';return}
+  if(t>Date.now()){$('osMsg').textContent='Start nie może być w przyszłości';$('osMsg').className='msg err';return}
+  data.open=new Date(t).toISOString();
+  $('os').classList.remove('show');
+  save();renderAll();
+};
+$('osDel').onclick=()=>ask('Usunąć trwającą pracę? Nie zapisze się jako dniówka.',()=>{
+  data.open=null;data.cur=null;
+  $('os').classList.remove('show');
+  save();renderAll();
 });
 
 let edId=null,ovOk=false;
