@@ -9,12 +9,12 @@
 <meta name='theme-color' content='#000000'>
 <link rel='apple-touch-icon' href='ikona.png'>
 <title>Czas Pracy C+E</title>
-<link rel='stylesheet' href='style.css?v=162'>
-<link rel='stylesheet' href='ipad.css?v=162'>
+<link rel='stylesheet' href='style.css?v=163'>
+<link rel='stylesheet' href='ipad.css?v=163'>
 <script>try{var t=localStorage.getItem('cp_theme');if(t==='jasny')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<h1>Czas Pracy C+E <span class='ver' id='ver'>1.62</span><button class='gear' id='btnSet' aria-label='Ustawienia' title='Ustawienia'>⚙︎</button></h1>
+<h1>Czas Pracy C+E <span class='ver' id='ver'>1.63</span><button class='gear' id='btnSet' aria-label='Ustawienia' title='Ustawienia'>⚙︎</button></h1>
 <div class='tabs'><button id='tHome' class='on'>Start</button><button id='tOver'>Przegląd</button><button id='tSum'>Podsumowania</button><button id='tHist'>Historia</button><button id='tView'>Widok</button><button id='tComp'>Odpoczynki</button><button id='tViol'>Przekroczenia<span class='bdg' id='bdgViol'></span></button><button id='tLists'>Listy</button><button id='tBak'>Ustawienia</button></div>
 
 <div id='vHome'>
@@ -101,6 +101,13 @@
     <div class='chips' id='acChips'></div>
     <div class='note2'>Zapisuje się na tym urządzeniu, iPhone i iPad mogą mieć różne motywy.</div>
   </div>
+  <div class='box'>
+    <h3>Eksport do PDF</h3>
+    <div class='chips' id='exMode'></div>
+    <div class='exnav'><button class='gray' id='exPrev'>‹</button><b id='exLbl'></b><button class='gray' id='exNext'>›</button></div>
+    <button class='add' id='exGo'>Podgląd i eksport PDF</button>
+    <div class='note2'>Po otwarciu podglądu dotknij „Drukuj / PDF”, potem Udostępnij → Zapisz w Plikach.</div>
+  </div>
   <div class='backup'>
     <h3>Kopia zapasowa i chmura</h3>
     <p>Eksport zapisuje plik, który wybierzesz do iCloud Drive. Import łączy wpisy z pliku z tymi w telefonie.</p>
@@ -144,6 +151,10 @@
   <div id='srList'></div>
 </div>
 
+<div id='pr'>
+  <div class='prbar'><button id='prClose'>Zamknij</button><button id='prPrint'>Drukuj / PDF</button></div>
+  <div id='prBody'></div>
+</div>
 <div class='overlay' id='dw'>
   <div class='dialog'>
     <div class='box' id='dayBox'></div>
@@ -252,20 +263,21 @@
   </div>
 </div>
 
-<script src='dane.js?v=162'></script>
-<script src='odpoczynki.js?v=162'></script>
-<script src='historia.js?v=162'></script>
-<script src='zabezpieczenie.js?v=162'></script>
-<script src='uwagi.js?v=162'></script>
-<script src='urlop.js?v=162'></script>
-<script src='kopia.js?v=162'></script>
-<script src='widok.js?v=162'></script>
-<script src='statystyki.js?v=162'></script>
-<script src='przeglad.js?v=162'></script>
-<script src='ustawienia.js?v=162'></script>
-<script src='ipad.js?v=162'></script>
-<script src='podsumowania.js?v=162'></script>
-<script src='chmura.js?v=162'></script>
-<script src='aplikacja.js?v=162'></script>
+<script src='dane.js?v=163'></script>
+<script src='odpoczynki.js?v=163'></script>
+<script src='historia.js?v=163'></script>
+<script src='zabezpieczenie.js?v=163'></script>
+<script src='uwagi.js?v=163'></script>
+<script src='urlop.js?v=163'></script>
+<script src='kopia.js?v=163'></script>
+<script src='widok.js?v=163'></script>
+<script src='statystyki.js?v=163'></script>
+<script src='przeglad.js?v=163'></script>
+<script src='ustawienia.js?v=163'></script>
+<script src='ipad.js?v=163'></script>
+<script src='podsumowania.js?v=163'></script>
+<script src='eksport.js?v=163'></script>
+<script src='chmura.js?v=163'></script>
+<script src='aplikacja.js?v=163'></script>
 </body>
 </html>
