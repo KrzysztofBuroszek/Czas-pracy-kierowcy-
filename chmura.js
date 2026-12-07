@@ -32,7 +32,7 @@ async function clInit(){
     CL.ready=true;
     CL.auth.onAuthStateChanged(u=>{
       CL.user=u||null;
-      if(u){clStatus('łączenie…');syncNow()}else clStatus('niezalogowano. Zaloguj w Historia → Kopia');
+      if(u){clStatus('łączenie…');syncNow()}else clStatus('niezalogowano. Zaloguj w Ustawieniach');
     });
   }catch(e){clStatus('brak sieci, dane są tylko w telefonie',true)}
 }
@@ -48,7 +48,7 @@ async function clPush(cloudN){
   const raw=JSON.stringify(data);
   if(raw.length>900000)throw new Error('size');
   if(cloudN>0&&data.entries.length<cloudN*0.5){
-    clStatus('wysyłka wstrzymana: w telefonie dużo mniej dniówek niż w chmurze ('+data.entries.length+' z '+cloudN+'). Użyj „Wyślij dane z telefonu do chmury” w Kopia, jeśli to zamierzone',true);
+    clStatus('wysyłka wstrzymana: w telefonie dużo mniej dniówek niż w chmurze ('+data.entries.length+' z '+cloudN+'). Użyj „Wyślij dane z telefonu do chmury” w Ustawieniach, jeśli to zamierzone',true);
     return false;
   }
   const at=Date.now();

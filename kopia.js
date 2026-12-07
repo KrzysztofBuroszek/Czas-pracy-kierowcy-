@@ -76,7 +76,8 @@ function renderBak(){
   if(data.entries.length&&(!exp||Date.now()-new Date(exp)>7*D)){
     const d=el('div','imp check');
     d.appendChild(el('b',null,exp?'Ostatni eksport do pliku: '+fmtDate(new Date(exp)):'Nie zrobiono jeszcze eksportu do pliku'));
-    d.appendChild(el('small',null,'Zrób eksport w Historii (przycisk Kopia), żeby mieć kopię poza telefonem'));
+    d.appendChild(el('small',null,'Dotknij i zrób eksport w Ustawieniach, żeby mieć kopię poza telefonem'));
+    d.style.cursor='pointer';d.onclick=openSettings;
     box2.appendChild(d);
   }
 }
@@ -84,5 +85,6 @@ $('btnRest').onclick=openBak;
 $('bkdClose').onclick=closeBak;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoBak()});
 autoBak();
-$('btnBk').onclick=()=>$('bks').classList.add('show');
+function openSettings(){if(typeof renderThemeChips==='function')renderThemeChips();$('bks').classList.add('show')}
+$('btnSet').onclick=openSettings;
 $('bksClose').onclick=()=>$('bks').classList.remove('show');

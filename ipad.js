@@ -20,7 +20,7 @@ function ipadInit(){
 $('tBak').onclick=()=>{
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));
   $('tBak').classList.add('on');
-  $('btnBk').click();
+  openSettings();
 };
 $('bksClose').addEventListener('click',()=>{if(isIpad())show(curView)});
 
