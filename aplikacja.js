@@ -148,10 +148,15 @@ $('pkSave').onclick=()=>{
   const f=pkFn;pkFn=null;pkCancel=null;$('pk').classList.remove('show');
   if(f)f(v==='__new'?'':v);
 };
+$('btnDay').onclick=()=>{
+  if(!data.open||!data.cur){alert('Najpierw rozpocznij pracę');return}
+  renderDay();
+  $('dw').classList.add('show');
+};
+$('dwClose').onclick=()=>$('dw').classList.remove('show');
 function renderDay(){
   const b=$('dayBox');
-  if(!data.open||!data.cur){b.style.display='none';return}
-  b.style.display='block';
+  if(!data.open||!data.cur){$('dw').classList.remove('show');return}
   b.textContent='';
   b.appendChild(el('h3',null,'Dzień pracy'));
   const c=data.cur;

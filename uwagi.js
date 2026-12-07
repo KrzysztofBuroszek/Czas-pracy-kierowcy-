@@ -39,11 +39,12 @@ $('ntSave').onclick=()=>{
 };
 function renderNtBtn(){
   const b=$('btnNt'),le=lastEntry();
-  if(data.open||!le){b.style.display='none';return}
+  if(data.open){b.style.display='block';b.textContent='Edytuj trwającą dniówkę';return}
+  if(!le){b.style.display='none';return}
   b.style.display='block';
   b.textContent='Uwagi do ostatniej dniówki ('+fmtDay(le.start)+')';
 }
-$('btnNt').onclick=()=>{const le=lastEntry();if(le)openNotes(le.id)};
+$('btnNt').onclick=()=>{if(data.open){openOpenEd();return}const le=lastEntry();if(le)openNotes(le.id)};
 function renderViol(){
   const box=$('violList');
   box.textContent='';
