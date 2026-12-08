@@ -9,12 +9,12 @@
 <meta name='theme-color' content='#000000'>
 <link rel='apple-touch-icon' href='ikona.png'>
 <title>Czas Pracy C+E</title>
-<link rel='stylesheet' href='style.css?v=1641'>
-<link rel='stylesheet' href='ipad.css?v=1641'>
+<link rel='stylesheet' href='style.css?v=1642'>
+<link rel='stylesheet' href='ipad.css?v=1642'>
 <script>try{var t=localStorage.getItem('cp_theme');if(t==='jasny')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<h1>Czas Pracy C+E <span class='ver' id='ver'>1.641</span><button class='gear' id='btnSet' aria-label='Ustawienia' title='Ustawienia'>⚙︎</button></h1>
+<h1>Czas Pracy C+E <span class='ver' id='ver'>1.642</span><button class='gear' id='btnSet' aria-label='Ustawienia' title='Ustawienia'>⚙︎</button></h1>
 <div class='tabs'><button id='tHome' class='on'>Start</button><button id='tOver'>Przegląd</button><button id='tSum'>Podsumowania</button><button id='tHist'>Historia</button><button id='tView'>Widok</button><button id='tComp'>Odpoczynki</button><button id='tViol'>Przekroczenia<span class='bdg' id='bdgViol'></span></button><button id='tLists'>Listy</button><button id='tBak'>Ustawienia</button></div>
 
 <div id='vHome'>
@@ -103,34 +103,35 @@
   <div class='box'>
     <h3>Eksport do PDF</h3>
     <div class='chips' id='exMode'></div>
-    <div class='exnav'><button class='gray' id='exPrev'>‹</button><b id='exLbl'></b><button class='gray' id='exNext'>›</button></div>
-    <button class='add' id='exGo'>Podgląd i eksport PDF</button>
+    <div class='exnav'><button class='sb' id='exPrev'>‹</button><b id='exLbl'></b><button class='sb' id='exNext'>›</button></div>
+    <button class='sb pri' id='exGo'>Podgląd i eksport PDF</button>
     <div class='note2'>Po otwarciu podglądu dotknij „Drukuj / PDF”, potem Udostępnij → Zapisz w Plikach.</div>
   </div>
-  <div class='backup'>
-    <h3>Kopia zapasowa i chmura</h3>
-    <p>Eksport zapisuje plik, który wybierzesz do iCloud Drive. Import łączy wpisy z pliku z tymi w telefonie.</p>
-    <div class='btns'><button class='gray' id='btnExp'>Eksport</button><button class='gray' id='btnImp'>Import</button></div>
+  <div class='box'>
+    <h3>Kopia zapasowa</h3>
+    <div class='note2'>Eksport zapisuje plik, który wybierzesz do iCloud Drive. Import łączy wpisy z pliku z tymi w telefonie.</div>
+    <div class='sg'><button class='sb' id='btnExp'>Eksport</button><button class='sb' id='btnImp'>Import</button></div>
     <input type='file' id='fileImp' accept='.json,application/json' style='display:none'>
     <div class='msg' id='bkMsg'></div>
-    <div class='box' style='margin:14px 0'>
-      <h3>Chmura (Firebase)</h3>
-      <div class='note2' id='clInfo'></div>
-      <div id='clLogin'>
-        <label for='clEmail'>E-mail</label><input type='email' id='clEmail' autocomplete='username' style='width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text)'>
-        <label for='clPass'>Hasło</label><input type='password' id='clPass' autocomplete='current-password' style='width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text)'>
-        <button class='add' id='clIn'>Zaloguj</button>
-      </div>
-      <div id='clLogged' style='display:none'>
-        <button class='add alt' id='clNow'>Synchronizuj teraz</button>
-        <button class='mini' id='clSnap'>Kopie dzienne w chmurze</button>
-        <button class='mini' id='clPush'>Wyślij dane z telefonu do chmury (zastąp)</button>
-        <button class='mini' id='clPull'>Pobierz dane z chmury (zastąp)</button>
-        <button class='delbtn' id='clOut'>Wyloguj</button>
+    <div class='sg'><button class='sb' id='btnRest'>Kopie w telefonie</button><button class='sb dng' id='btnReset'>Usuń dane</button></div>
+  </div>
+  <div class='box'>
+    <h3>Chmura (Firebase)</h3>
+    <div class='note2' id='clInfo'></div>
+    <div id='clLogin'>
+      <label for='clEmail'>E-mail</label><input type='email' id='clEmail' autocomplete='username'>
+      <label for='clPass'>Hasło</label><input type='password' id='clPass' autocomplete='current-password'>
+      <div class='sg'><button class='sb pri one' id='clIn'>Zaloguj</button></div>
+    </div>
+    <div id='clLogged' style='display:none'>
+      <div class='sg'>
+        <button class='sb' id='clNow'>Synchronizuj teraz</button>
+        <button class='sb' id='clSnap'>Kopie dzienne</button>
+        <button class='sb dng' id='clPush'>Wyślij do chmury</button>
+        <button class='sb dng' id='clPull'>Pobierz z chmury</button>
+        <button class='sb dng one' id='clOut'>Wyloguj</button>
       </div>
     </div>
-    <button class='mini' id='btnRest'>Przywróć z kopii w telefonie</button>
-    <button class='delbtn' id='btnReset'>Usuń wszystkie dane</button>
   </div>
 </div>
 
@@ -272,21 +273,21 @@
   </div>
 </div>
 
-<script src='dane.js?v=1641'></script>
-<script src='odpoczynki.js?v=1641'></script>
-<script src='historia.js?v=1641'></script>
-<script src='zabezpieczenie.js?v=1641'></script>
-<script src='uwagi.js?v=1641'></script>
-<script src='urlop.js?v=1641'></script>
-<script src='kopia.js?v=1641'></script>
-<script src='widok.js?v=1641'></script>
-<script src='statystyki.js?v=1641'></script>
-<script src='przeglad.js?v=1641'></script>
-<script src='ustawienia.js?v=1641'></script>
-<script src='ipad.js?v=1641'></script>
-<script src='podsumowania.js?v=1641'></script>
-<script src='eksport.js?v=1641'></script>
-<script src='chmura.js?v=1641'></script>
-<script src='aplikacja.js?v=1641'></script>
+<script src='dane.js?v=1642'></script>
+<script src='odpoczynki.js?v=1642'></script>
+<script src='historia.js?v=1642'></script>
+<script src='zabezpieczenie.js?v=1642'></script>
+<script src='uwagi.js?v=1642'></script>
+<script src='urlop.js?v=1642'></script>
+<script src='kopia.js?v=1642'></script>
+<script src='widok.js?v=1642'></script>
+<script src='statystyki.js?v=1642'></script>
+<script src='przeglad.js?v=1642'></script>
+<script src='ustawienia.js?v=1642'></script>
+<script src='ipad.js?v=1642'></script>
+<script src='podsumowania.js?v=1642'></script>
+<script src='eksport.js?v=1642'></script>
+<script src='chmura.js?v=1642'></script>
+<script src='aplikacja.js?v=1642'></script>
 </body>
 </html>
