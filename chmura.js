@@ -92,7 +92,11 @@ function mergeData(l,c){
   ['veh','trl','plc','chk'].forEach(f=>{(L[f]||[]).forEach(v=>{if(!m.lists[f].includes(v))m.lists[f].push(v)})});
   Object.keys(c.comp||{}).forEach(f=>{if(!(f in m.comp))m.comp[f]=c.comp[f]});
   Object.keys(c.wk||{}).forEach(f=>{if(!(f in m.wk))m.wk[f]=c.wk[f]});
-  if(!m.open&&c.open){m.open=c.open;m.cur=c.cur||m.cur}
+  if(!m.open&&c.open&&Date.now()-new Date(c.open)<=24*H){m.open=c.open;m.cur=c.cur||m.cur}
+  if(m.open){
+    const os=new Date(m.open).getTime();
+    if(m.entries.some(e=>new Date(e.start).getTime()>=os-60000)){m.open=null;m.cur=null}
+  }
   return m;
 }
 async function syncNow(force){
