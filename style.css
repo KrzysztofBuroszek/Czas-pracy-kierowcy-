@@ -215,3 +215,14 @@ h3.sub{margin:16px 0 0;font-size:16px;color:var(--muted)}
   #prBody{max-width:none;padding:0}
   #prBody tr{break-inside:avoid}
 }
+
+#dw{z-index:10}
+#nn{z-index:13}
+#dw .dialog,#nt .dialog,#nn .dialog{max-height:calc(100dvh - 40px);overflow:auto;padding:16px 18px}
+#dw .dialog h2,#nt .dialog h2,#nn .dialog h2{font-size:18px;margin-bottom:0}
+#dw label{margin:8px 0 3px}
+#dw input,#dw select{min-height:42px;padding:9px 10px}
+#dw .btns,#nt .btns,#nn .btns{margin-top:10px}
+#dw .btns button,#nt .btns button,#nn .btns button{padding:13px 6px}
+#dw .delbtn{padding:10px;margin-top:0}
+#nt .dayrow:first-of-type{border-top:0}

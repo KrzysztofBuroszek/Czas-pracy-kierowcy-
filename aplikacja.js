@@ -27,7 +27,6 @@ function renderHome(){
   $('btnStart').disabled=w;
   $('btnStop').disabled=!w;
 
-  renderDay();
   renderImp(A,$('impBox'));renderRest(A,$('infoBox'));renderBadge(A);renderOver(A);renderSum(A);
 }
 
@@ -69,8 +68,8 @@ function renderHist(){
       if(data.open&&weekStart(data.open).getTime()===k){
         const r=el('div','hrow');
         r.appendChild(el('div','l1',fmtDay(data.open)+'  '+fmtTime(data.open)+' → trwa'));
-        r.appendChild(el('div','l2','Praca w toku · dotknij, aby zmienić start lub usunąć'));
-        r.onclick=openOpenEd;
+        r.appendChild(el('div','l2','Praca w toku · dotknij, aby edytować'));
+        r.onclick=openDay;
         card.appendChild(r);
       }
       list.forEach(e=>{
@@ -148,43 +147,51 @@ $('pkSave').onclick=()=>{
   const f=pkFn;pkFn=null;pkCancel=null;$('pk').classList.remove('show');
   if(f)f(v==='__new'?'':v);
 };
-$('btnDay').onclick=()=>{
-  if(!data.open||!data.cur){alert('Najpierw rozpocznij pracę');return}
-  renderDay();
+function dwMsg(t){$('dwMsg').textContent=t;$('dwMsg').className='msg err'}
+function openDay(){
+  if(!data.open)return;
+  if(!data.cur)data.cur={sp:'',veh:'',trl:'',unl:['']};
+  const c=data.cur,u=c.unl||[];
+  $('dwStart').value=toInput(data.open);
+  fillSel($('dwSp'),'plc',c.sp||'');
+  fillSel($('dwVeh'),'veh',c.veh||'');
+  fillSel($('dwTrl'),'trl',c.trl||'');
+  fillSel($('dwU1'),'plc',u[0]||'');
+  fillSel($('dwU2'),'plc',u[1]||'');
+  $('dwBrk').value=c.brk?'1':'';
+  $('dwMsg').textContent='';
   $('dw').classList.add('show');
+}
+$('btnDay').onclick=()=>{
+  if(data.open){openDay();return}
+  const le=lastEntry();
+  if(le)openNotes(le.id);
 };
 $('dwClose').onclick=()=>$('dw').classList.remove('show');
-function renderDay(){
-  const b=$('dayBox');
-  if(!data.open||!data.cur){$('dw').classList.remove('show');return}
-  b.textContent='';
-  b.appendChild(el('h3',null,'Dzień pracy'));
-  const c=data.cur;
-  const row=(k,v,fn)=>{
-    const r=el('button','dayrow');
-    r.appendChild(el('div','k',k));
-    r.appendChild(el('div','v',v||'wybierz'));
-    r.onclick=fn;
-    b.appendChild(r);
-  };
-  row('Miejsce rozpoczęcia',c.sp,()=>pick('Miejsce rozpoczęcia','plc',c.sp,v=>{c.sp=v;save();renderAll()}));
-  row('Pojazd',c.veh,()=>pick('Pojazd','veh',c.veh,v=>{c.veh=v;save();renderAll()}));
-  row('Naczepa',c.trl,()=>pick('Naczepa','trl',c.trl,v=>{c.trl=v;save();renderAll()}));
-  if(!c.unl||!c.unl.length)c.unl=[''];
-  c.unl.forEach((u,i)=>{
-    row(c.unl.length>1?'Miejsce rozładunku '+(i+1):'Miejsce rozładunku',u,()=>pick('Miejsce rozładunku','plc',u,v=>{
-      c.unl[i]=v;
-      if(!v&&c.unl.length>1)c.unl.splice(i,1);
-      save();renderAll();
-    }));
-  });
-  if(c.unl[c.unl.length-1]){
-    const m=el('button','mini','+ kolejny rozładunek');
-    m.onclick=()=>{c.unl.push('');save();renderAll()};
-    b.appendChild(m);
-  }
-  row('Pauza 9 h w środku dniówki',c.brk?'tak':'nie',()=>{c.brk=!c.brk;save();renderAll()});
-}
+$('dwSave').onclick=()=>{
+  if(!data.open){$('dw').classList.remove('show');return}
+  const v=$('dwStart').value,t=v?new Date(v).getTime():NaN;
+  if(isNaN(t)){dwMsg('Podaj datę i godzinę startu');return}
+  if(t>Date.now()){dwMsg('Start nie może być w przyszłości');return}
+  const nv=x=>(x&&x!=='__new')?x:'';
+  const c=data.cur||(data.cur={});
+  const rest=(c.unl||[]).slice(2);
+  let un=[nv($('dwU1').value),nv($('dwU2').value)].concat(rest).filter(Boolean);
+  if(!un.length)un=[''];
+  data.open=new Date(t).toISOString();
+  c.sp=nv($('dwSp').value);
+  c.veh=nv($('dwVeh').value);
+  c.trl=nv($('dwTrl').value);
+  c.unl=un;
+  c.brk=$('dwBrk').value==='1';
+  $('dw').classList.remove('show');
+  save();renderAll();
+};
+$('dwDel').onclick=()=>ask('Usunąć trwającą pracę? Nie zapisze się jako dniówka.',()=>{
+  data.open=null;data.cur=null;
+  $('dw').classList.remove('show');
+  save();renderAll();
+});
 
 function renameItem(key,old){
   const t=prompt('Nowa nazwa:',old);
@@ -319,27 +326,6 @@ $('btnStop').onclick=()=>ask('Zakończyć pracę teraz?',()=>{
   save();renderAll();
   const after=()=>{if(!ent.brk&&new Date(ent.end)-new Date(ent.start)>15*H)askCrew(ent.id)};
   pick('Miejsce zakończenia','plc','',v=>{if(v){ent.ep=v;save();renderAll()}after()},after);
-});
-
-function openOpenEd(){
-  if(!data.open)return;
-  $('osStart').value=toInput(data.open);
-  $('osMsg').textContent='';
-  $('os').classList.add('show');
-}
-$('osCancel').onclick=()=>$('os').classList.remove('show');
-$('osSave').onclick=()=>{
-  const v=$('osStart').value,t=v?new Date(v).getTime():NaN;
-  if(isNaN(t)){$('osMsg').textContent='Podaj datę i godzinę startu';$('osMsg').className='msg err';return}
-  if(t>Date.now()){$('osMsg').textContent='Start nie może być w przyszłości';$('osMsg').className='msg err';return}
-  data.open=new Date(t).toISOString();
-  $('os').classList.remove('show');
-  save();renderAll();
-};
-$('osDel').onclick=()=>ask('Usunąć trwającą pracę? Nie zapisze się jako dniówka.',()=>{
-  data.open=null;data.cur=null;
-  $('os').classList.remove('show');
-  save();renderAll();
 });
 
 let edId=null,ovOk=false;
