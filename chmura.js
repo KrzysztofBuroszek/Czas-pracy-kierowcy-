@@ -97,6 +97,7 @@ function mergeData(l,c){
     const os=new Date(m.open).getTime();
     if(m.entries.some(e=>new Date(e.start).getTime()>=os-60000)){m.open=null;m.cur=null}
   }
+  m.pay=mergePay(m.pay,c.pay);
   return m;
 }
 async function syncNow(force){

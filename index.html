@@ -9,12 +9,12 @@
 <meta name='theme-color' content='#000000'>
 <link rel='apple-touch-icon' href='ikona.png'>
 <title>Czas Pracy C+E</title>
-<link rel='stylesheet' href='style.css?v=1642'>
-<link rel='stylesheet' href='ipad.css?v=1642'>
+<link rel='stylesheet' href='style.css?v=170'>
+<link rel='stylesheet' href='ipad.css?v=170'>
 <script>try{var t=localStorage.getItem('cp_theme');if(t==='jasny')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<h1>Czas Pracy C+E <span class='ver' id='ver'>1.642</span><button class='gear' id='btnSet' aria-label='Ustawienia' title='Ustawienia'>⚙︎</button></h1>
+<h1>Czas Pracy C+E <span class='ver' id='ver'>1.7</span><button class='gear' id='btnSet' aria-label='Ustawienia' title='Ustawienia'>⚙︎</button></h1>
 <div class='tabs'><button id='tHome' class='on'>Start</button><button id='tOver'>Przegląd</button><button id='tSum'>Podsumowania</button><button id='tHist'>Historia</button><button id='tView'>Widok</button><button id='tComp'>Odpoczynki</button><button id='tViol'>Przekroczenia<span class='bdg' id='bdgViol'></span></button><button id='tLists'>Listy</button><button id='tBak'>Ustawienia</button></div>
 
 <div id='vHome'>
@@ -99,6 +99,11 @@
     <h3 class='sub'>Kolor akcentu</h3>
     <div class='chips' id='acChips'></div>
     <div class='note2'>Zapisuje się na tym urządzeniu, iPhone i iPad mogą mieć różne motywy.</div>
+  </div>
+  <div class='box'>
+    <h3>Rozliczenie</h3>
+    <div class='exnav'><button class='sb' id='payPrev' aria-label='Poprzedni miesiąc'>‹</button><b id='payLbl'></b><button class='sb' id='payNext' aria-label='Następny miesiąc'>›</button></div>
+    <div id='payBox'></div>
   </div>
   <div class='box'>
     <h3>Eksport do PDF</h3>
@@ -215,6 +220,22 @@
   </div>
 </div>
 
+<div class='overlay' id='py' style='z-index:12'>
+  <div class='dialog'>
+    <h2 id='pyTitle'></h2>
+    <label for='pyName'>Nazwa</label><input type='text' id='pyName' maxlength='60'>
+    <label for='pyAmt'>Kwota (zł)</label><input type='text' id='pyAmt' inputmode='decimal'>
+    <div id='pyFull'>
+      <label for='pyMode'>Sposób liczenia</label><select id='pyMode'><option value='full'>Pełna kwota</option><option value='prop'>Proporcjonalnie do normy</option></select>
+      <div id='pyNormBox'><label for='pyNorm'>Norma dni</label><input type='number' id='pyNorm' inputmode='numeric' min='1' max='31'></div>
+      <label for='pySp'>Których dniówek dotyczy</label><select id='pySp'><option value='all'>Wszystkich</option><option value='gz'>Start z Gorzyczek</option><option value='other'>Start poza Gorzyczkami</option></select>
+    </div>
+    <div class='msg err' id='pyMsg'></div>
+    <div class='btns'><button class='gray' id='pyCancel'>Anuluj</button><button class='green' id='pySave'>Zapisz</button></div>
+    <button class='delbtn' id='pyDel'>Usuń pozycję</button>
+  </div>
+</div>
+
 <div class='overlay' id='bkd' style='z-index:12'>
   <div class='dialog'>
     <h2>Kopie w telefonie</h2>
@@ -273,21 +294,22 @@
   </div>
 </div>
 
-<script src='dane.js?v=1642'></script>
-<script src='odpoczynki.js?v=1642'></script>
-<script src='historia.js?v=1642'></script>
-<script src='zabezpieczenie.js?v=1642'></script>
-<script src='uwagi.js?v=1642'></script>
-<script src='urlop.js?v=1642'></script>
-<script src='kopia.js?v=1642'></script>
-<script src='widok.js?v=1642'></script>
-<script src='statystyki.js?v=1642'></script>
-<script src='przeglad.js?v=1642'></script>
-<script src='ustawienia.js?v=1642'></script>
-<script src='ipad.js?v=1642'></script>
-<script src='podsumowania.js?v=1642'></script>
-<script src='eksport.js?v=1642'></script>
-<script src='chmura.js?v=1642'></script>
-<script src='aplikacja.js?v=1642'></script>
+<script src='dane.js?v=170'></script>
+<script src='odpoczynki.js?v=170'></script>
+<script src='historia.js?v=170'></script>
+<script src='zabezpieczenie.js?v=170'></script>
+<script src='uwagi.js?v=170'></script>
+<script src='urlop.js?v=170'></script>
+<script src='kopia.js?v=170'></script>
+<script src='widok.js?v=170'></script>
+<script src='statystyki.js?v=170'></script>
+<script src='przeglad.js?v=170'></script>
+<script src='ustawienia.js?v=170'></script>
+<script src='ipad.js?v=170'></script>
+<script src='podsumowania.js?v=170'></script>
+<script src='eksport.js?v=170'></script>
+<script src='rozliczenie.js?v=170'></script>
+<script src='chmura.js?v=170'></script>
+<script src='aplikacja.js?v=170'></script>
 </body>
 </html>

@@ -4,11 +4,38 @@ const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+/* Porzadkuje dane rozliczenia (z pamieci, pliku lub chmury). */
+function cleanPay(p){
+  const out={months:{},extras:[],xat:0};
+  if(!p||typeof p!=='object')return out;
+  const txt=v=>typeof v==='string'?v.trim().slice(0,60):'';
+  const num=v=>typeof v==='number'&&isFinite(v)&&v>=0;
+  Object.keys(p.months||{}).forEach(k=>{
+    const m=p.months[k];
+    if(!/^\d{4}-\d{2}$/.test(k)||!m||!Array.isArray(m.items))return;
+    out.months[k]={at:Number(m.at)||0,items:m.items.filter(x=>x&&txt(x.name)&&num(x.amt)).map(x=>{
+      const prop=x.mode==='prop'&&Number.isInteger(x.norm)&&x.norm>0;
+      const o={id:txt(x.id)||uid(),kind:x.kind==='month'?'month':'pay',name:txt(x.name),amt:x.amt,mode:prop?'prop':'full',sp:x.sp==='gz'||x.sp==='other'?x.sp:'all'};
+      if(prop)o.norm=x.norm;
+      return o;
+    })};
+  });
+  if(Array.isArray(p.extras))out.extras=p.extras.filter(x=>x&&txt(x.name)&&num(x.amt)).map(x=>({id:txt(x.id)||uid(),name:txt(x.name),amt:x.amt}));
+  out.xat=Number(p.xat)||0;
+  return out;
+}
+/* Laczy dwa zestawy stawek: dla kazdego miesiaca wygrywa nowsza zmiana. */
+function mergePay(a,b){
+  const m=cleanPay(a),n=cleanPay(b);
+  Object.keys(n.months).forEach(k=>{if(!m.months[k]||n.months[k].at>m.months[k].at)m.months[k]=n.months[k]});
+  if(n.xat>m.xat){m.extras=n.extras;m.xat=n.xat}
+  return m;
+}
 function load(){
   try{
     const d=JSON.parse(localStorage.getItem(KEY))||{};
-    const L=d.lists||{};return{entries:(d.entries||[]).map(e=>e.id?e:{id:uid(),start:e.start,end:e.end}),open:d.open||null,comp:d.comp||{},wk:d.wk||{},lists:{veh:L.veh||[],trl:L.trl||[],plc:L.plc||[],chk:Array.isArray(L.chk)?L.chk:['Szyby zamknięte','Dach zamknięty']},cur:d.cur||null,checks:Array.isArray(d.checks)?d.checks:[],leaves:Array.isArray(d.leaves)?d.leaves:[]};
-  }catch(e){return{entries:[],open:null,comp:{},wk:{},lists:{veh:[],trl:[],plc:[],chk:['Szyby zamknięte','Dach zamknięty']},cur:null,checks:[],leaves:[]}}
+    const L=d.lists||{};return{entries:(d.entries||[]).map(e=>e.id?e:{id:uid(),start:e.start,end:e.end}),open:d.open||null,comp:d.comp||{},wk:d.wk||{},lists:{veh:L.veh||[],trl:L.trl||[],plc:L.plc||[],chk:Array.isArray(L.chk)?L.chk:['Szyby zamknięte','Dach zamknięty']},cur:d.cur||null,checks:Array.isArray(d.checks)?d.checks:[],leaves:Array.isArray(d.leaves)?d.leaves:[],pay:cleanPay(d.pay)};
+  }catch(e){return{entries:[],open:null,comp:{},wk:{},lists:{veh:[],trl:[],plc:[],chk:['Szyby zamknięte','Dach zamknięty']},cur:null,checks:[],leaves:[],pay:cleanPay()}}
 }
 let data=load();
 function save(){localStorage.setItem(KEY,JSON.stringify(data))}
