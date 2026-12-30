@@ -1,315 +1,164 @@
 <!DOCTYPE html>
-<html lang='pl'>
+<html lang="pl" class="app-shell">
 <head>
-<meta charset='utf-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'>
-<meta name='apple-mobile-web-app-capable' content='yes'>
-<meta name='apple-mobile-web-app-title' content='Czas Pracy'>
-<meta name='color-scheme' content='dark'>
-<meta name='theme-color' content='#000000'>
-<link rel='apple-touch-icon' href='ikona.png'>
-<title>Czas Pracy C+E</title>
-<link rel='stylesheet' href='style.css?v=170'>
-<link rel='stylesheet' href='ipad.css?v=170'>
-<script>try{var t=localStorage.getItem('cp_theme');if(t==='jasny')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5, user-scalable=1">
+  <title>Czas Pracy C+E</title>
+  <meta name="description" content="Ewidencja czasu pracy kierowcy — start, koniec, przerwy, rozliczenia">
+  <meta name="theme-color" content="#121212">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=170">
 </head>
-<body>
-<h1>Czas Pracy C+E <span class='ver' id='ver'>1.7</span><button class='gear' id='btnSet' aria-label='Ustawienia' title='Ustawienia'>⚙︎</button></h1>
-<div class='tabs'><button id='tHome' class='on'>Start</button><button id='tOver'>Przegląd</button><button id='tSum'>Podsumowania</button><button id='tHist'>Historia</button><button id='tView'>Widok</button><button id='tComp'>Odpoczynki</button><button id='tViol'>Przekroczenia<span class='bdg' id='bdgViol'></span></button><button id='tLists'>Listy</button><button id='tBak'>Ustawienia</button></div>
-
-<div id='vHome'>
-  <div class='status'><div class='big' id='stText'></div><div class='sub' id='stSub'></div></div>
-  <div id='bakBox'></div>
-  <button class='main' id='btnStart'>Rozpocznij pracę</button>
-  <button class='main' id='btnStop'>Zakończ pracę</button>
-  <button class='add alt' id='btnDay'>Edytuj dzień pracy</button>
-  <button class='add alt' id='btnChk'>Zabezpieczenie auta</button>
-</div>
-
-<div id='vOver' style='display:none'>
-  <h2 class='ovh'>Przegląd</h2>
-  <div id='ovGrid'>
-    <div class='ovc'><div id='ovImp'></div><div id='ovViol'></div></div>
-    <div class='ovc'><div class='box' id='ovRest'></div></div>
-    <div class='ovc'><div class='box' id='ovWeek'></div></div>
-  </div>
-</div>
-
-<div id='vSum' style='display:none'>
-  <div class='sumhd'>
-    <h2 class='ovh'>Podsumowania</h2>
-    <div class='seg' id='psSeg'><button data-m='week'>Tydzień</button><button data-m='month'>Miesiąc</button><button data-m='year'>Rok</button></div>
-    <div class='wvnav'><button id='psPrev'>‹</button><button id='psToday'>Dziś</button><button id='psNext'>›</button></div>
-  </div>
-  <div id='psBody'></div>
-</div>
-
-<div id='vHist' style='display:none'>
-  <div class='toolrow'><button class='add' id='btnAdd'>+ Wpis</button><button class='add alt' id='btnLv'>+ Urlop</button><button class='add alt' id='btnSearch'>Szukaj</button></div>
-  <div class='note2' id='cloudSt'></div>
-  <div id='bakBox2'></div>
-  <div id='leaveList'></div>
-  <div id='histList'></div>
-  <div class='note'>Tygodnie liczone od poniedziałku do niedzieli. Przy wpisie widać odstęp po nim i jego rodzaj. Spośród przerw od 24 h aplikacja sama wybiera odpoczynek tygodniowy (najdłuższy w oknie 6 × 24 h od poprzedniego), pozostałe to dodatkowe wolne. Wybór możesz zmienić przyciskiem przy przerwie.</div>
-</div>
-
-<div id='vView' style='display:none'>
-  <div id='viewBox'></div>
-</div>
-
-<div id='vComp' style='display:none'>
-  <div class='cols2'>
-    <div class='box' id='infoBox'></div>
-    <div id='compList'></div>
-  </div>
-  <div class='note'>Rekompensata ma być odebrana jednym blokiem, dołączonym do odpoczynku trwającego co najmniej 9 h, najpóźniej do końca trzeciego tygodnia po tygodniu skrócenia. Tygodniem skrócenia jest tydzień (pon.–niedz.), w którym odpoczynek się zaczął. Rekompensata dotyczy tylko odpoczynków uznanych za tygodnie. Aplikacja podpowiada odebranie na podstawie zapisanych odstępów, a Ty je potwierdzasz.</div>
-  <div class='note'>Narzędzie pomocnicze. Wyniki to obliczony odstęp na podstawie zapisanych okresów pracy, a nie potwierdzona zgodność z przepisami. Nie zastępuje tachografu ani formalnej ewidencji. Dane zapisują się na tym urządzeniu oraz, po zalogowaniu, w chmurze.</div>
-</div>
-
-<div id='vViol' style='display:none'>
-  <div class='cols2'>
-    <div id='impBox'></div>
-    <div id='violList'></div>
-  </div>
-  <div class='note'>Przekroczenia wynikają z zapisanych okresów oraz z uwag, które oznaczysz jako przekroczenie. Każde wygasa po 56 dniach od dnia zdarzenia i wtedy trafia do archiwum.</div>
-</div>
-
-<div id='vLists' style='display:none'>
-  <div id='listsBox'></div>
-  <div class='note'>Listy podpowiadają się przy rozpoczęciu i w trakcie pracy. Nowe pozycje możesz dodać też od razu przy wyborze. Zmiana nazwy poprawia ją we wszystkich wpisach. Usunięcie z listy nie usuwa wpisów z historii.</div>
-</div>
-
-<div class='sheet' id='ck'>
-  <div class='sheethead'><h2>Zabezpieczenie auta</h2><button class='gray' id='ckClose'>Zamknij</button></div>
-  <div class='box'>
-    <div class='sum' id='ckSum'></div>
-    <div id='ckItems'></div>
-    <button class='add' id='ckSave'>Zapisz kontrolę</button>
-    <div class='msg' id='ckMsg'></div>
-  </div>
-  <div class='box'><h3>Ostatnie kontrole</h3><div id='ckHist'></div></div>
-</div>
-
-<div class='sheet' id='bks'>
-  <div class='sheethead'><h2>Ustawienia</h2><button class='gray' id='bksClose'>Zamknij</button></div>
-  <div class='box'>
-    <h3>Wygląd</h3>
-    <h3 class='sub'>Tło</h3>
-    <div class='chips' id='thChips'></div>
-    <h3 class='sub'>Kolor akcentu</h3>
-    <div class='chips' id='acChips'></div>
-    <div class='note2'>Zapisuje się na tym urządzeniu, iPhone i iPad mogą mieć różne motywy.</div>
-  </div>
-  <div class='box'>
-    <h3>Rozliczenie</h3>
-    <div class='exnav'><button class='sb' id='payPrev' aria-label='Poprzedni miesiąc'>‹</button><b id='payLbl'></b><button class='sb' id='payNext' aria-label='Następny miesiąc'>›</button></div>
-    <div id='payBox'></div>
-  </div>
-  <div class='box'>
-    <h3>Eksport do PDF</h3>
-    <div class='chips' id='exMode'></div>
-    <div class='exnav'><button class='sb' id='exPrev'>‹</button><b id='exLbl'></b><button class='sb' id='exNext'>›</button></div>
-    <button class='sb pri' id='exGo'>Podgląd i eksport PDF</button>
-    <div class='note2'>Po otwarciu podglądu dotknij „Drukuj / PDF”, potem Udostępnij → Zapisz w Plikach.</div>
-  </div>
-  <div class='box'>
-    <h3>Kopia zapasowa</h3>
-    <div class='note2'>Eksport zapisuje plik, który wybierzesz do iCloud Drive. Import łączy wpisy z pliku z tymi w telefonie.</div>
-    <div class='sg'><button class='sb' id='btnExp'>Eksport</button><button class='sb' id='btnImp'>Import</button></div>
-    <input type='file' id='fileImp' accept='.json,application/json' style='display:none'>
-    <div class='msg' id='bkMsg'></div>
-    <div class='sg'><button class='sb' id='btnRest'>Kopie w telefonie</button><button class='sb dng' id='btnReset'>Usuń dane</button></div>
-  </div>
-  <div class='box'>
-    <h3>Chmura (Firebase)</h3>
-    <div class='note2' id='clInfo'></div>
-    <div id='clLogin'>
-      <label for='clEmail'>E-mail</label><input type='email' id='clEmail' autocomplete='username'>
-      <label for='clPass'>Hasło</label><input type='password' id='clPass' autocomplete='current-password'>
-      <div class='sg'><button class='sb pri one' id='clIn'>Zaloguj</button></div>
+<body class="cl0">
+  <header>
+    <h1>Czas Pracy C+E<span class="ver">v1.7</span></h1>
+    <button class="gear" id="openSettings" title="Ustawienia">⚙</button>
+    <div class="tabs">
+      <button id="tabSt" class="on">Start</button>
+      <button id="tabKp">Kierowca</button>
+      <button id="tabPz">Przerwy</button>
+      <button id="tabZn">Zdjęcia</button>
+      <button id="tabWs">Wysłane</button>
     </div>
-    <div id='clLogged' style='display:none'>
-      <div class='sg'>
-        <button class='sb' id='clNow'>Synchronizuj teraz</button>
-        <button class='sb' id='clSnap'>Kopie dzienne</button>
-        <button class='sb dng' id='clPush'>Wyślij do chmury</button>
-        <button class='sb dng' id='clPull'>Pobierz z chmury</button>
-        <button class='sb dng one' id='clOut'>Wyloguj</button>
+  </header>
+
+  <main>
+
+    <!-- START -->
+    <section id="secStart" class="show">
+      <div class="box">
+        <div style="font-size:13px;color:var(--muted);">Czas jazdy — start</div>
+        <button class="main" id="btnStart">START</button>
+        <div style="margin-top:8px;">
+          <label>Data i czas</label>
+          <input type="datetime-local" id="inStart">
+        </div>
       </div>
-    </div>
-  </div>
-</div>
 
-<div class='sheet' id='sr'>
-  <div class='sheethead'><h2>Szukaj w historii</h2><button class='gray' id='srClose'>Zamknij</button></div>
-  <div class='box'>
-    <label for='srKind'>Pokaż</label><select id='srKind'><option value=''>Dniówki</option><option value='lv'>Urlopy</option></select>
-    <label for='srFrom'>Od daty</label><input type='date' id='srFrom'>
-    <label for='srTo'>Do daty</label><input type='date' id='srTo'>
-    <label for='srSp'>Miejsce rozpoczęcia</label><select id='srSp'></select>
-    <label for='srVeh'>Pojazd</label><select id='srVeh'></select>
-    <label for='srTrl'>Naczepa</label><select id='srTrl'></select>
-    <label for='srUnl'>Miejsce rozładunku</label><select id='srUnl'></select>
-    <button class='mini' id='srClear'>Wyczyść filtry</button>
-  </div>
-  <div class='box'><div class='sum' id='srSum'></div></div>
-  <div id='srList'></div>
-</div>
+      <div class="box">
+        <div style="font-size:13px;color:var(--muted);">Przyczyna開始</div>
+        <select id="selStartCause">
+          <option value="">– bez przyczyny –</option>
+          <option>Regularny początek</option>
+          <option>Powrót po przerwie</option>
+          <option>Zmiana pojazdu</option>
+          <option>Inne</option>
+        </select>
+      </div>
 
-<div id='pr'>
-  <div class='prbar'><button id='prClose'>Zamknij</button><button id='prPrint'>Drukuj / PDF</button></div>
-  <div id='prBody'></div>
-</div>
-<div class='overlay' id='dw'>
-  <div class='dialog'>
-    <h2>Edytuj dzień pracy</h2>
-    <label for='dwStart'>Początek pracy</label>
-    <input type='datetime-local' id='dwStart'>
-    <div class='g2'>
-      <div><label for='dwSp'>Start z</label><select id='dwSp'></select></div>
-      <div><label for='dwVeh'>Pojazd</label><select id='dwVeh'></select></div>
-      <div><label for='dwTrl'>Naczepa</label><select id='dwTrl'></select></div>
-      <div><label for='dwU1'>Rozładunek</label><select id='dwU1'></select></div>
-      <div><label for='dwU2'>Rozładunek 2</label><select id='dwU2'></select></div>
-      <div><label for='dwBrk'>Pauza 9 h</label><select id='dwBrk'><option value=''>Nie</option><option value='1'>Tak</option></select></div>
-    </div>
-    <div class='msg' id='dwMsg'></div>
-    <div class='btns'><button class='gray' id='dwClose'>Anuluj</button><button class='green' id='dwSave'>Zapisz</button></div>
-    <button class='delbtn' id='dwDel'>Usuń trwającą pracę</button>
-  </div>
-</div>
-<div class='overlay' id='pk'>
-  <div class='dialog'>
-    <h2 id='pkTitle'></h2>
-    <select id='pkSel'></select>
-    <div class='btns'><button class='gray' id='pkCancel'>Anuluj</button><button class='green' id='pkSave'>Zapisz</button></div>
-  </div>
-</div>
+      <div class="box" style="margin-top:12px;">
+        <label>Notatka do startu</label>
+        <textarea id="taStartNote" rows="3" placeholder="np. ładunek, trasy, postoje"></textarea>
+        <div id="msgStart" class="msg"></div>
+      </div>
+    </section>
 
-<div class='overlay' id='ed'>
-  <div class='dialog'>
-    <h2 id='edTitle'></h2>
-    <label for='edStart'>Początek pracy</label>
-    <input type='datetime-local' id='edStart'>
-    <label for='edEnd'>Koniec pracy</label>
-    <input type='datetime-local' id='edEnd'>
-    <div id='edCrewBox' style='display:none'>
-      <label for='edCrew'>Dniówka dłuższa niż 15 h: załoga</label>
-      <select id='edCrew'><option value=''>Wybierz…</option><option value='single'>Jeden kierowca</option><option value='double'>Załoga dwuosobowa</option></select>
-    </div>
-    <div class='g2'>
-      <div><label for='edSp'>Start z</label><select id='edSp'></select></div>
-      <div><label for='edEp'>Koniec w</label><select id='edEp'></select></div>
-      <div><label for='edVeh'>Pojazd</label><select id='edVeh'></select></div>
-      <div><label for='edTrl'>Naczepa</label><select id='edTrl'></select></div>
-      <div><label for='edU1'>Rozładunek</label><select id='edU1'></select></div>
-      <div><label for='edU2'>Rozładunek 2</label><select id='edU2'></select></div>
-    </div>
-    <label for='edBrk'>Pauza 9 h w środku dniówki</label>
-    <select id='edBrk'><option value=''>Nie</option><option value='1'>Tak</option></select>
-    <div id='edPzBox' style='display:none'>
-      <label for='edBs'>Pauza od (opcjonalnie)</label>
-      <input type='datetime-local' id='edBs'>
-      <label for='edBe'>Pauza do (opcjonalnie)</label>
-      <input type='datetime-local' id='edBe'>
-    </div>
-    <button class='add alt' id='edNt'>Uwagi</button>
-    <div class='msg' id='edMsg'></div>
-    <div class='btns stick'><button class='gray' id='edCancel'>Anuluj</button><button class='green' id='edSave'>Zapisz</button></div>
-    <button class='delbtn' id='edDel'>Usuń wpis</button>
-  </div>
-</div>
+    <!-- KIEROWCA -->
+    <section id="secKierowca">
+      <div class="box">
+        <div style="font-size:13px;color:var(--muted);">Imię i nazwisko kierowcy</div>
+        <input type="text" id="inDriverName" placeholder="Jan Kowalski">
+      </div>
+      <div class="box">
+        <div style="font-size:13px;color:var(--muted);">Numer prawa jazdy</div>
+        <input type="text" id="inDriverLic" placeholder="ABC123456">
+      </div>
+      <button class="add" id="btnSaveDriver">Zapisz kierowcę</button>
+    </section>
 
-<div class='overlay' id='py' style='z-index:12'>
-  <div class='dialog'>
-    <h2 id='pyTitle'></h2>
-    <label for='pyName'>Nazwa</label><input type='text' id='pyName' maxlength='60'>
-    <label for='pyAmt'>Kwota (zł)</label><input type='text' id='pyAmt' inputmode='decimal'>
-    <div id='pyFull'>
-      <label for='pyMode'>Sposób liczenia</label><select id='pyMode'><option value='full'>Pełna kwota</option><option value='prop'>Proporcjonalnie do normy</option></select>
-      <div id='pyNormBox'><label for='pyNorm'>Norma dni</label><input type='number' id='pyNorm' inputmode='numeric' min='1' max='31'></div>
-      <label for='pySp'>Których dniówek dotyczy</label><select id='pySp'><option value='all'>Wszystkich</option><option value='gz'>Start z Gorzyczek</option><option value='other'>Start poza Gorzyczkami</option></select>
-    </div>
-    <div class='msg err' id='pyMsg'></div>
-    <div class='btns'><button class='gray' id='pyCancel'>Anuluj</button><button class='green' id='pySave'>Zapisz</button></div>
-    <button class='delbtn' id='pyDel'>Usuń pozycję</button>
-  </div>
-</div>
+    <!-- PRZERWY -->
+    <section id="secPrzerwy">
+      <div class="box">
+        <div style="font-size:13px;color:var(--muted);">Przerwa (minuty)</div>
+        <input type="number" id="inBreakMin" value="45" min="0">
+      </div>
+      <button class="add" id="btnAddBreak">Dodaj przerwę</button>
+      <div class="listhead" style="margin-top:12px;">Przerwy w tym dniu</div>
+      <div id="lstBreaks" class="listrow" style="padding:0;"></div>
+      <div class="empty" id="emptyBreaks">Brak przerw</div>
+    </section>
 
-<div class='overlay' id='bkd' style='z-index:12'>
-  <div class='dialog'>
-    <h2>Kopie w telefonie</h2>
-    <div id='bkdList'></div>
-    <div class='btns'><button class='gray' id='bkdClose'>Zamknij</button></div>
-  </div>
-</div>
+    <!-- ZDJĘCIA -->
+    <section id="secZdjecia">
+      <div class="box">
+        <label>Wybierz zdjęcie (fura / tachograf / uszkodzenie)</label>
+        <input type="file" id="inFilePhoto" accept="image/*">
+      </div>
+      <button class="add" id="btnSavePhoto">Zapisz zdjęcie</button>
+      <div class="listhead" style="margin-top:12px;">Zdjęcia wysłane</div>
+      <div id="lstPhotos" class="listrow" style="padding:0;"></div>
+      <div class="empty" id="emptyPhotos">Brak zdjęć</div>
+    </section>
 
-<div class='overlay' id='lv' style='z-index:12'>
-  <div class='dialog'>
-    <h2 id='lvTitle'></h2>
-    <label for='lvFrom'>Od dnia</label>
-    <input type='date' id='lvFrom'>
-    <label for='lvTo'>Do dnia (włącznie)</label>
-    <input type='date' id='lvTo'>
-    <div class='msg err' id='lvMsg'></div>
-    <div class='btns'><button class='gray' id='lvCancel'>Anuluj</button><button class='green' id='lvSave'>Zapisz</button></div>
-    <button class='delbtn' id='lvDel'>Usuń urlop</button>
-  </div>
-</div>
+    <!-- WYSŁANE -->
+    <section id="secWyslane">
+      <div class="box">
+        <div style="font-size:13px;color:var(--muted);">Eksport wysłanych rekordów</div>
+        <button class="add" id="btnExport">Eksportuj do CSV</button>
+      </div>
+      <div class="listhead" style="margin-top:12px;">Historia wysyłek</div>
+      <div id="lstSent" class="listrow" style="padding:0;"></div>
+      <div class="empty" id="emptySent">Brak wysyłek</div>
+    </section>
 
-<div class='overlay' id='nt'>
-  <div class='dialog'>
-    <h2 id='ntTitle'></h2>
-    <button class='dayrow' id='ntD10'></button>
-    <button class='dayrow red' id='ntX10'></button>
-    <button class='dayrow' id='ntNote'></button>
-    <div class='msg err' id='ntMsg'></div>
-    <div class='btns'><button class='gray' id='ntCancel'>Anuluj</button><button class='green' id='ntSave'>Zapisz</button></div>
-  </div>
-</div>
+    <!-- STOP (widoczny po starcie) -->
+    <section id="secStop" style="display:none;">
+      <div class="box">
+        <div style="font-size:13px;color:var(--muted);">Czas jazdy — koniec</div>
+        <button class="main" id="btnStop" style="background:var(--stop);">STOP</button>
+        <div style="margin-top:8px;">
+          <label>Data i czas końca</label>
+          <input type="datetime-local" id="inStop">
+        </div>
+      </div>
 
-<div class='overlay' id='nn'>
-  <div class='dialog'>
-    <h2>Notatka</h2>
-    <textarea id='ntTxt' rows='4' maxlength='300'></textarea>
-    <button class='dayrow' id='ntViol'></button>
-    <div class='msg err' id='nnMsg'></div>
-    <div class='btns'><button class='gray' id='nnCancel'>Anuluj</button><button class='green' id='nnOk'>OK</button></div>
-  </div>
-</div>
+      <div class="box" style="margin-top:12px;">
+        <label>Notatka do stopu</label>
+        <textarea id="taStopNote" rows="3" placeholder="np. koniec trasy, awaria"></textarea>
+        <div id="msgStop" class="msg"></div>
+      </div>
 
-<div class='overlay' id='cr'>
-  <div class='dialog'>
-    <h2>Załoga dwuosobowa?</h2>
-    <p id='crText'></p>
-    <div class='btns'><button class='gray' id='crLater'>Później</button><button class='gray' id='crNo'>Nie</button><button class='green' id='crYes'>Tak</button></div>
-  </div>
-</div>
+      <div class="box" style="margin-top:12px;">
+        <div style="font-size:13px;color:var(--muted);">Całkowity czas jazdy</div>
+        <div class="big" id="showTotal" style="font-size:24px;">—</div>
+      </div>
+    </section>
 
-<div class='overlay' id='ov'>
-  <div class='dialog'>
-    <h2>Czy na pewno?</h2>
-    <p id='cText'></p>
-    <div class='btns'><button class='gray' id='cNo'>Anuluj</button><button class='green' id='cYes'>Tak</button></div>
-  </div>
-</div>
+    <!-- PODSUMEMOWANIE -->
+    <section id="secSummary" style="display:none;">
+      <h2>Podsumowanie dnia</h2>
+      <div class="kv">
+        <div class="k">Czas jazdy</div>
+        <div class="v" id="sumDrive">—</div>
+      </div>
+      <div class="kv">
+        <div class="k">Przerwy</div>
+        <div class="v" id="sumBreak">—</div>
+      </div>
+      <div class="kv">
+        <div class="k">Łącznie</div>
+        <div class="v" id="sumTotal">—</div>
+      </div>
+      <button class="add" id="btnPrintSummary">Wydrukuj / Zapisz PDF</button>
+    </section>
 
-<script src='dane.js?v=170'></script>
-<script src='odpoczynki.js?v=170'></script>
-<script src='historia.js?v=170'></script>
-<script src='zabezpieczenie.js?v=170'></script>
-<script src='uwagi.js?v=170'></script>
-<script src='urlop.js?v=170'></script>
-<script src='kopia.js?v=170'></script>
-<script src='widok.js?v=170'></script>
-<script src='statystyki.js?v=170'></script>
-<script src='przeglad.js?v=170'></script>
-<script src='ustawienia.js?v=170'></script>
-<script src='ipad.js?v=170'></script>
-<script src='podsumowania.js?v=170'></script>
-<script src='eksport.js?v=170'></script>
-<script src='rozliczenie.js?v=170'></script>
-<script src='chmura.js?v=170'></script>
-<script src='aplikacja.js?v=170'></script>
+    <!-- PRZEGLĄD HISTORII (sheet) -->
+    <section id="sheetHistory" class="sheet">
+      <div class="sheethead">
+        <h2>Historia przejazdów</h2>
+        <button id="closeHistory">Zamknij</button>
+      </div>
+      <div id="lstHistory" class="listrow" style="padding:0;"></div>
+      <div class="empty" id="emptyHistory">Brak historii</div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p class="wersja">Czas Pracy C+E v1.7 &bull; wygenerowano lokalnie</p>
+  </footer>
+
+  <script src="aplikacja.js"></script>
 </body>
 </html>
